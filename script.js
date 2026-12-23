@@ -17,8 +17,6 @@ const IT = {
     'hero.lede': 'Sono Leonardo, studio AI e analisi dei dati a Verona. Prima gestivo i miei negozi online; ora sviluppo con Python e JavaScript.',
     'hero.projects': 'Guarda i progetti',
     'hero.contact': 'Scrivimi',
-    'motion.play': 'Avvia animazioni',
-    'motion.pause': 'Ferma animazioni',
 
     'projects.title': 'Cose che ho costruito',
     'projects.code': 'Guarda il codice',
@@ -140,33 +138,6 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
 setLanguage(initialLanguage());
 
 // ============================================
-// ANIMATIONS ON / OFF
-// The .motion class on <html> switches every effect (see MOTION in the CSS).
-// theme-init.js sets it first, from the saved choice or the system setting.
-// ============================================
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-function motionOn() {
-    return root.classList.contains('motion');
-}
-
-function setMotion(on) {
-    root.classList.toggle('motion', on);
-    document.dispatchEvent(new Event('motionchange'));
-}
-
-document.getElementById('motionToggle').addEventListener('click', () => {
-    setMotion(!motionOn());
-    try { localStorage.setItem('motion', motionOn() ? 'on' : 'off'); } catch (e) {}
-});
-
-reducedMotion.addEventListener('change', () => {
-    let saved = null;
-    try { saved = localStorage.getItem('motion'); } catch (e) {}
-    if (!saved) setMotion(!reducedMotion.matches);
-});
-
-// ============================================
 // THEME TOGGLE
 // ============================================
 const themeToggle = document.getElementById('themeToggle');
@@ -183,7 +154,7 @@ function toggleTheme() {
 }
 
 themeToggle.addEventListener('click', () => {
-    if (!document.startViewTransition || !motionOn()) {
+    if (!document.startViewTransition) {
         toggleTheme();
         return;
     }

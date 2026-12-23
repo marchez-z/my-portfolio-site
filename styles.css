@@ -16,6 +16,7 @@
     /* Follow the theme */
     --bg: light-dark(#ffffff, #101113);
     --bg-soft: light-dark(#f3f2f0, #1c1d21);
+    --bg-contact: light-dark(#f3f2f0, #101113); /* must differ from --court, its neighbor */
     --ink: light-dark(#16171a, #f1f1ef);
     --ink-muted: light-dark(#5a5c64, #abadb5);
     --line: light-dark(#dddcd9, #33353c);
@@ -34,6 +35,7 @@
     :root {
         --bg: #ffffff;
         --bg-soft: #f3f2f0;
+        --bg-contact: #f3f2f0;
         --ink: #16171a;
         --ink-muted: #5a5c64;
         --line: #dddcd9;
@@ -398,25 +400,6 @@ svg {
     aspect-ratio: 1;
 }
 
-.motion-btn {
-    position: absolute;
-    right: var(--gutter);
-    bottom: 1.5rem;
-    z-index: 1;
-    min-height: 44px;
-    padding: 0.4rem 1.1rem;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--black);
-    background: var(--white);
-    border-radius: 999px;
-}
-
-.motion .when-still,
-:root:not(.motion) .when-moving {
-    display: none;
-}
-
 /* ============================================
    SECTIONS
    ============================================ */
@@ -551,7 +534,7 @@ svg {
 
 /* CONTACT */
 .contact {
-    background: var(--bg-soft);
+    background: var(--bg-contact);
 }
 
 .contact-title {
@@ -580,6 +563,7 @@ svg {
 /* FOOTER */
 .footer {
     padding: 2rem 0;
+    border-top: 1px solid var(--line);
     font-size: 0.9375rem;
     color: var(--ink-muted);
 }
@@ -656,69 +640,68 @@ svg {
 
 /* ============================================
    MOTION
-   Everything here is opt-in: it applies only with .motion on <html>
-   (see theme-init.js) and never in print. Without it, all content
-   is simply visible.
+   Applies on screen only, and only when scripts run (.js is set by
+   theme-init.js); otherwise all content is simply visible.
    script.js adds .is-visible on scroll and sets --i (item index).
    ============================================ */
 @media screen {
-    .motion {
+    html {
         scroll-behavior: smooth;
     }
 
     /* Reveal on scroll: whole blocks, list items, or heading words */
-    .motion .reveal,
-    .motion .stagger > *,
-    .motion .rise-words .word {
+    .js .reveal,
+    .js .stagger > *,
+    .js .rise-words .word {
         opacity: 0;
         transform: translateY(18px);
         transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
     }
 
-    .motion .stagger > * {
+    .js .stagger > * {
         transition-delay: calc(var(--i) * 70ms);
     }
 
-    .motion .rise-words .word {
+    .js .rise-words .word {
         display: inline-block;
     }
 
-    .motion .rise-words .word {
+    .js .rise-words .word {
         transform: translateY(0.45em) rotate(3deg);
         transform-origin: left bottom;
         transition-delay: calc(var(--i) * 60ms);
     }
 
-    .motion .hero-text .reveal {
+    .js .hero-text .reveal {
         transition-delay: 0.45s;
     }
 
-    .motion .reveal.is-visible,
-    .motion .stagger.is-visible > *,
-    .motion .rise-words.is-visible .word {
+    .js .reveal.is-visible,
+    .js .stagger.is-visible > *,
+    .js .rise-words.is-visible .word {
         opacity: 1;
         transform: none;
     }
 
     /* Rules draw from left to right */
-    .motion .draw-line {
+    .js .draw-line {
         background-size: 0 5px;
         transition: background-size 1.2s var(--ease);
     }
 
-    .motion .draw-line.is-visible {
+    .js .draw-line.is-visible {
         background-size: 100% 5px;
     }
 
-    .motion .link svg {
+    .js .link svg {
         transition: transform 0.25s var(--ease);
     }
 
-    .motion .link:hover svg {
+    .js .link:hover svg {
         transform: translate(3px, -3px);
     }
 
-    .motion .btn:active {
+    .js .btn:active {
         transform: scale(0.97);
     }
 
@@ -739,7 +722,7 @@ svg {
 
     /* Scroll-linked effects, in browsers that support them */
     @supports (animation-timeline: scroll()) {
-        .motion .header::after {
+        .js .header::after {
             content: '';
             position: absolute;
             inset: auto 0 -1px;
@@ -754,15 +737,15 @@ svg {
 
 /* Active nav pill grows in behind its label (desktop nav only) */
 @media (min-width: 961px) {
-    .motion .nav-link {
+    .js .nav-link {
         position: relative;
     }
 
-    .motion .nav-link.active {
+    .js .nav-link.active {
         background: none;
     }
 
-    .motion .nav-link::before {
+    .js .nav-link::before {
         content: '';
         position: absolute;
         inset: 0;
@@ -774,7 +757,7 @@ svg {
         transition: opacity 0.3s ease, transform 0.4s var(--ease);
     }
 
-    .motion .nav-link.active::before {
+    .js .nav-link.active::before {
         opacity: 1;
         transform: none;
     }
@@ -787,13 +770,6 @@ svg {
 
 @keyframes progress {
     from { transform: scaleX(0); }
-}
-
-:root:not(.motion) *,
-:root:not(.motion) *::before,
-:root:not(.motion) *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
 }
 
 /* ============================================
@@ -874,5 +850,39 @@ svg {
 
     .skills > div {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ============================================
+   PRINT
+   Dark text on plain paper, whichever theme is active.
+   ============================================ */
+@media print {
+    :root,
+    :root[data-theme] {
+        color-scheme: light;
+    }
+
+    .hero,
+    .section-court {
+        --accent: #c2410c;
+        --line: #dddcd9;
+        min-height: 0;
+        color: var(--ink);
+        background: none;
+    }
+
+    .header,
+    .hero-ball,
+    .actions .btn {
+        display: none;
+    }
+
+    .hero-text {
+        max-width: none;
+    }
+
+    .section {
+        padding: 1.5rem 0;
     }
 }
