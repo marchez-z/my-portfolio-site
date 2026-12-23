@@ -6,7 +6,6 @@ const IT = {
     'meta.description': 'Leonardo Marchesini studia sviluppo AI e analisi dei dati all’ITS Digital Academy di Verona. Progetti, percorso e contatti.',
     'skip': 'Vai al contenuto',
     'theme': 'Cambia tema chiaro/scuro',
-    'menu': 'Apri il menu',
 
     'nav.projects': 'Progetti',
     'nav.about': 'Chi sono',
@@ -18,6 +17,8 @@ const IT = {
     'hero.lede': 'Sono Leonardo, studio AI e analisi dei dati a Verona. Prima gestivo i miei negozi online; ora sviluppo con Python e JavaScript.',
     'hero.projects': 'Guarda i progetti',
     'hero.contact': 'Scrivimi',
+    'motion.play': 'Avvia animazioni',
+    'motion.pause': 'Ferma animazioni',
 
     'projects.title': 'Cose che ho costruito',
     'projects.code': 'Guarda il codice',
@@ -25,9 +26,6 @@ const IT = {
     'chrono.kind': 'Progetto di squadra per un hackathon',
     'chrono.desc': 'Fotografi un monumento di Roma, scegli un’epoca e lo vedi ricostruito dalla stessa angolazione. Claude riconosce il monumento e spiega cosa è cambiato usando solo schede storiche verificate; un modello generativo ridisegna la scena dalla mappa di profondità della foto.',
     'chrono.result': 'foto di test riconosciute correttamente, su cinque monumenti',
-    'chrono.today': 'Oggi',
-    'chrono.then': 'Roma imperiale',
-    'chrono.slider': 'Confronta oggi con la Roma imperiale',
 
     'roulette.kind': 'Gioco e simulatore nel browser, senza soldi veri',
     'roulette.desc': 'Un tavolo da roulette giocabile con un laboratorio di strategie. Prova sistemi di puntata come Martingala e Fibonacci su molte sessioni simulate, con la stessa sequenza di giri, e mostra con i grafici perché nessuno batte il banco.',
@@ -122,8 +120,6 @@ function setLanguage(lang) {
     document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
     });
-
-    try { localStorage.setItem('lang', lang); } catch (e) {}
 }
 
 function initialLanguage() {
@@ -135,17 +131,46 @@ function initialLanguage() {
 }
 
 document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    btn.addEventListener('click', () => {
+        setLanguage(btn.dataset.lang);
+        try { localStorage.setItem('lang', btn.dataset.lang); } catch (e) {}
+    });
 });
 
 setLanguage(initialLanguage());
+
+// ============================================
+// ANIMATIONS ON / OFF
+// The .motion class on <html> switches every effect (see MOTION in the CSS).
+// theme-init.js sets it first, from the saved choice or the system setting.
+// ============================================
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function motionOn() {
+    return root.classList.contains('motion');
+}
+
+function setMotion(on) {
+    root.classList.toggle('motion', on);
+    document.dispatchEvent(new Event('motionchange'));
+}
+
+document.getElementById('motionToggle').addEventListener('click', () => {
+    setMotion(!motionOn());
+    try { localStorage.setItem('motion', motionOn() ? 'on' : 'off'); } catch (e) {}
+});
+
+reducedMotion.addEventListener('change', () => {
+    let saved = null;
+    try { saved = localStorage.getItem('motion'); } catch (e) {}
+    if (!saved) setMotion(!reducedMotion.matches);
+});
 
 // ============================================
 // THEME TOGGLE
 // ============================================
 const themeToggle = document.getElementById('themeToggle');
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function currentTheme() {
     return root.getAttribute('data-theme') || (prefersDark.matches ? 'dark' : 'light');
@@ -158,12 +183,12 @@ function toggleTheme() {
 }
 
 themeToggle.addEventListener('click', () => {
-    if (!document.startViewTransition || reducedMotion.matches) {
+    if (!document.startViewTransition || !motionOn()) {
         toggleTheme();
         return;
     }
 
-    // The new theme spreads out from the button (see THEME TRANSITION in the CSS).
+    // The new theme spreads out from the button (see "Theme transition" in the CSS).
     const { left, top, width, height } = themeToggle.getBoundingClientRect();
     root.style.setProperty('--toggle-x', `${left + width / 2}px`);
     root.style.setProperty('--toggle-y', `${top + height / 2}px`);
@@ -171,15 +196,25 @@ themeToggle.addEventListener('click', () => {
 });
 
 // ============================================
-// HEADER STATE ON SCROLL
+// HEADER STATE AND ACTIVE NAV LINK ON SCROLL
 // ============================================
 const header = document.getElementById('header');
+const navLinks = [...document.querySelectorAll('.nav-link')];
+const sections = navLinks.map(link => document.querySelector(link.getAttribute('href')));
 
 function updateHeader() {
     header.classList.toggle('scrolled', window.scrollY > 24);
+
+    // The last section past the middle of the screen; none while on the hero.
+    // At the very bottom it is always the last one, however short it is.
+    const atBottom = window.scrollY > 24 && window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    const passed = sections.filter(section => section.getBoundingClientRect().top <= window.innerHeight * 0.45);
+    const current = atBottom ? sections.length - 1 : passed.length - 1;
+    navLinks.forEach((link, i) => link.classList.toggle('active', i === current));
 }
 
 window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('resize', updateHeader);
 updateHeader();
 
 // ============================================
@@ -206,26 +241,6 @@ document.addEventListener('keydown', e => {
 });
 
 // ============================================
-// ACTIVE NAV LINK
-// ============================================
-const navLinks = document.querySelectorAll('.nav-link');
-const sections = [...navLinks]
-    .map(link => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-
-const sectionObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const id = '#' + entry.target.id;
-        navLinks.forEach(link => {
-            link.classList.toggle('active', link.getAttribute('href') === id);
-        });
-    });
-}, { rootMargin: '-45% 0px -50% 0px' });
-
-sections.forEach(section => sectionObserver.observe(section));
-
-// ============================================
 // REVEAL ON SCROLL
 // ============================================
 const revealObserver = new IntersectionObserver(entries => {
@@ -243,19 +258,6 @@ document.querySelectorAll('.stagger').forEach(list => {
 
 document.querySelectorAll('.reveal, .stagger, .rise-words, .draw-line').forEach(el => {
     revealObserver.observe(el);
-});
-
-// ============================================
-// CHRONO-LENS BEFORE/AFTER SLIDER
-// ============================================
-const eraRange = document.getElementById('eraRange');
-const eraClipRect = document.getElementById('eraClipRect');
-const eraHandle = document.getElementById('eraHandle');
-
-eraRange.addEventListener('input', () => {
-    const x = eraRange.value * 5.6; // percent of the 560-wide drawing
-    eraClipRect.setAttribute('x', x);
-    eraHandle.setAttribute('transform', `translate(${x})`);
 });
 
 // ============================================
