@@ -1,7 +1,16 @@
-// Runs in <head> before first paint: enables reveal animations and applies
-// the saved theme so there is no flash of the wrong color scheme.
-document.documentElement.classList.add('js');
-try {
-    var t = localStorage.getItem('theme');
-    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-} catch (e) {}
+// Runs in <head> before first paint, so there is no flash of the wrong
+// color scheme or of content that is about to animate in.
+(function () {
+    var root = document.documentElement;
+    var theme, motion;
+    try {
+        theme = localStorage.getItem('theme');
+        motion = localStorage.getItem('motion');
+    } catch (e) {}
+
+    if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+
+    // Animations follow the system setting until the visitor picks one.
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (motion ? motion === 'on' : !reduced) root.classList.add('motion');
+})();
