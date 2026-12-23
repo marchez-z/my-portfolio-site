@@ -29,6 +29,19 @@
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* Browsers from before 2024 get the light theme */
+@supports not (color: light-dark(#fff, #000)) {
+    :root {
+        --bg: #ffffff;
+        --bg-soft: #f3f2f0;
+        --ink: #16171a;
+        --ink-muted: #5a5c64;
+        --line: #dddcd9;
+        --accent: #c2410c;
+        --on-accent: #ffffff;
+    }
+}
+
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
@@ -385,6 +398,25 @@ svg {
     aspect-ratio: 1;
 }
 
+.motion-btn {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 1.5rem;
+    z-index: 1;
+    min-height: 44px;
+    padding: 0.4rem 1.1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--black);
+    background: var(--white);
+    border-radius: 999px;
+}
+
+.motion .when-still,
+:root:not(.motion) .when-moving {
+    display: none;
+}
+
 /* ============================================
    SECTIONS
    ============================================ */
@@ -407,6 +439,12 @@ svg {
     font-size: clamp(1.9rem, 3.6vw, 3.1rem);
 }
 
+/* Heavy rule above a heading */
+.draw-line {
+    padding-top: 1.1rem;
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat left top / 100% 5px;
+}
+
 .split {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -414,30 +452,14 @@ svg {
 }
 
 /* PROJECTS */
-.project {
+.projects {
     display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    align-items: center;
-    gap: 2rem clamp(2rem, 5vw, 4.5rem);
-    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5rem clamp(2rem, 6vw, 6rem);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 
-.project:nth-of-type(even) .project-art {
-    order: 1;
-}
-
-.project:nth-of-type(even) {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-}
-
-.project-art {
-    position: relative;
-    aspect-ratio: 14 / 9;
-    overflow: hidden;
-    border-radius: 20px;
-}
-
-.project-text > * + * {
+.project > * + * {
     margin-top: 1.1rem;
 }
 
@@ -445,7 +467,7 @@ svg {
     font-size: clamp(1.6rem, 2.6vw, 2.25rem);
 }
 
-.project-text > .project-kind {
+.project > .project-kind {
     margin-top: 0.35rem;
     color: var(--ink-muted);
 }
@@ -460,115 +482,6 @@ svg {
 .result strong {
     font-size: 2.25rem;
     color: var(--accent);
-}
-
-/* Chrono-Lens: draggable before/after drawing */
-.compare svg {
-    width: 100%;
-    height: 100%;
-}
-
-.era-today {
-    --sky: #a9d3f0;
-    --stone: #cfc8bb;
-    --column: #b9b1a3;
-    --roof: #a39b8d;
-    --dome: #8d958f;
-}
-
-.era-then {
-    --sky: #ffb44a;
-    --stone: #fff4dc;
-    --column: #f0b9a0;
-    --roof: #b3402a;
-    --dome: #e2a100;
-}
-
-.t-sky { fill: var(--sky); }
-.t-stone { fill: var(--stone); }
-.t-column { fill: var(--column); }
-.t-roof { fill: var(--roof); }
-.t-dome { fill: var(--dome); }
-.t-inside { fill: #3b2a33; }
-.t-shade { fill: rgb(40 20 40 / 0.22); }
-
-.era-handle {
-    fill: var(--white);
-    stroke: var(--white);
-    stroke-width: 4;
-}
-
-.era-arrows {
-    fill: none;
-    stroke: var(--black);
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.era-label {
-    position: absolute;
-    top: 0.9rem;
-    left: 0.9rem;
-    padding: 0.2rem 0.7rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--white);
-    background: var(--black);
-    border-radius: 999px;
-}
-
-.era-label-then {
-    left: auto;
-    right: 0.9rem;
-}
-
-/* The invisible range input covers the drawing, so drag and arrow keys both work */
-.compare input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: ew-resize;
-    touch-action: pan-y;
-}
-
-.compare:has(input:focus-visible) {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
-}
-
-/* Roulette wheel: 37 pockets, zero in green */
-.felt {
-    background: #0b7a4b;
-}
-
-.wheel {
-    --pocket: calc(360deg / 37);
-    position: absolute;
-    top: 12%;
-    left: 50%;
-    width: 84%;
-    aspect-ratio: 1;
-    translate: -50%;
-    border: clamp(10px, 1.6vw, 20px) solid #6b3414;
-    border-radius: 50%;
-    background:
-        radial-gradient(closest-side, var(--orange) 0 14%, #8a4a1f 14.5% 58%, #e9c46a 58.5% 61%, transparent 61.5%),
-        conic-gradient(#12a15f 0 var(--pocket), transparent 0),
-        repeating-conic-gradient(#d3202f 0 var(--pocket), #17151c 0 calc(var(--pocket) * 2));
-}
-
-.wheel::after {
-    content: '';
-    position: absolute;
-    top: 14%;
-    left: 24%;
-    width: 5%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--white);
 }
 
 /* ABOUT */
@@ -590,9 +503,7 @@ svg {
 }
 
 .path-heading {
-    padding-top: 1.1rem;
     font-size: 1.35rem;
-    background: linear-gradient(var(--accent), var(--accent)) no-repeat left top / 100% 5px;
 }
 
 .entry {
@@ -745,68 +656,69 @@ svg {
 
 /* ============================================
    MOTION
-   Everything here is opt-in: with reduced motion (or in print)
-   none of it applies and all content is simply visible.
+   Everything here is opt-in: it applies only with .motion on <html>
+   (see theme-init.js) and never in print. Without it, all content
+   is simply visible.
    script.js adds .is-visible on scroll and sets --i (item index).
    ============================================ */
-@media screen and (prefers-reduced-motion: no-preference) {
-    html {
+@media screen {
+    .motion {
         scroll-behavior: smooth;
     }
 
     /* Reveal on scroll: whole blocks, list items, or heading words */
-    .js .reveal,
-    .js .stagger > *,
-    .js .rise-words .word {
+    .motion .reveal,
+    .motion .stagger > *,
+    .motion .rise-words .word {
         opacity: 0;
         transform: translateY(18px);
         transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
     }
 
-    .js .stagger > * {
+    .motion .stagger > * {
         transition-delay: calc(var(--i) * 70ms);
     }
 
-    .rise-words .word {
+    .motion .rise-words .word {
         display: inline-block;
     }
 
-    .js .rise-words .word {
+    .motion .rise-words .word {
         transform: translateY(0.45em) rotate(3deg);
         transform-origin: left bottom;
         transition-delay: calc(var(--i) * 60ms);
     }
 
-    .js .hero-text .reveal {
+    .motion .hero-text .reveal {
         transition-delay: 0.45s;
     }
 
-    .js .reveal.is-visible,
-    .js .stagger.is-visible > *,
-    .js .rise-words.is-visible .word {
+    .motion .reveal.is-visible,
+    .motion .stagger.is-visible > *,
+    .motion .rise-words.is-visible .word {
         opacity: 1;
         transform: none;
     }
 
     /* Rules draw from left to right */
-    .js .draw-line {
+    .motion .draw-line {
         background-size: 0 5px;
         transition: background-size 1.2s var(--ease);
     }
 
-    .js .draw-line.is-visible {
+    .motion .draw-line.is-visible {
         background-size: 100% 5px;
     }
 
-    .link svg {
+    .motion .link svg {
         transition: transform 0.25s var(--ease);
     }
 
-    .link:hover svg {
+    .motion .link:hover svg {
         transform: translate(3px, -3px);
     }
 
-    .btn:active {
+    .motion .btn:active {
         transform: scale(0.97);
     }
 
@@ -827,7 +739,7 @@ svg {
 
     /* Scroll-linked effects, in browsers that support them */
     @supports (animation-timeline: scroll()) {
-        .header::after {
+        .motion .header::after {
             content: '';
             position: absolute;
             inset: auto 0 -1px;
@@ -837,25 +749,20 @@ svg {
             animation: progress linear both;
             animation-timeline: scroll(root);
         }
-
-        .wheel {
-            animation: wheel-spin linear both;
-            animation-timeline: view();
-        }
     }
 }
 
 /* Active nav pill grows in behind its label (desktop nav only) */
-@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
-    .nav-link {
+@media (min-width: 961px) {
+    .motion .nav-link {
         position: relative;
     }
 
-    .nav-link.active {
+    .motion .nav-link.active {
         background: none;
     }
 
-    .nav-link::before {
+    .motion .nav-link::before {
         content: '';
         position: absolute;
         inset: 0;
@@ -867,7 +774,7 @@ svg {
         transition: opacity 0.3s ease, transform 0.4s var(--ease);
     }
 
-    .nav-link.active::before {
+    .motion .nav-link.active::before {
         opacity: 1;
         transform: none;
     }
@@ -882,15 +789,11 @@ svg {
     from { transform: scaleX(0); }
 }
 
-@keyframes wheel-spin {
-    to { rotate: 300deg; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-    }
+:root:not(.motion) *,
+:root:not(.motion) *::before,
+:root:not(.motion) *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
 }
 
 /* ============================================
@@ -939,14 +842,13 @@ svg {
 
 @media (max-width: 800px) {
     .split,
-    .project,
-    .project:nth-of-type(even),
+    .projects,
     .path-grid {
         grid-template-columns: minmax(0, 1fr);
     }
 
     .hero {
-        display: block;
+        display: flow-root; /* keeps the ball's negative margin inside */
         min-height: 0;
         padding-bottom: 0;
     }
@@ -962,10 +864,6 @@ svg {
         display: block;
         width: var(--ball-size);
         margin: 2.5rem calc(50% - var(--ball-size) / 2) calc(var(--ball-size) * -0.42);
-    }
-
-    .project:nth-of-type(even) .project-art {
-        order: 0;
     }
 }
 
