@@ -18,13 +18,13 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
     <!-- Apply saved theme before paint to avoid a flash -->
-    <script src="theme-init.js?v=7"></script>
+    <script src="theme-init.js?v=8"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -83,23 +83,40 @@
         <!-- PROJECTS -->
         <section class="section" id="projects">
             <div class="container">
-                <h2 class="section-title reveal" data-i18n="projects.title">Projects</h2>
+                <h2 class="section-title reveal" data-i18n="projects.title">What I’ve built</h2>
 
                 <div class="projects">
                     <article class="project reveal">
                         <h3 class="project-title draw-line">Chrono-Lens</h3>
                         <p class="project-kind" data-i18n="chrono.kind">Team hackathon project</p>
-                        <p data-i18n="chrono.desc">Photograph a monument in Rome, pick an era, and see it reconstructed from the same angle. Claude recognises the monument and explains what changed using only checked historical notes; an image model redraws the scene from the photo's depth map.</p>
+                        <p data-i18n="chrono.desc">Photograph a monument in Rome, pick an era, and see the same view as it might have looked then. An AI guide must not make history up, so Claude can only choose from five monuments we documented, or answer “unknown”, and it explains what changed from those notes alone. FLUX then redraws the scene over the photo’s depth map, which keeps the angle identical.</p>
                         <p class="result"><strong>15/15</strong> <span data-i18n="chrono.result">test photos recognised correctly, across five monuments</span></p>
-                        <ul class="chips stagger"><li>Python</li><li>Streamlit</li><li>Claude</li><li>FLUX.1 Depth</li><li>Pydantic</li></ul>
+                        <ul class="chips stagger"><li>Python</li><li>Claude</li><li>FLUX.1 Depth</li><li>Streamlit</li><li>Pydantic</li></ul>
                         <div class="actions">
                             <a class="link" href="https://github.com/marchez-z/HACKATON" target="_blank" rel="noopener"><span data-i18n="projects.code">View the code</span><svg viewBox="0 0 24 24" aria-hidden="true"><path id="arrow" d="M7 17L17 7M8 7h9v9"/></svg></a>
                         </div>
                     </article>
                     <article class="project reveal">
+                        <h3 class="project-title draw-line">PC Optimizer</h3>
+                        <p class="project-kind" data-i18n="optimizer.kind">Windows 11 app for gaming PCs, test version</p>
+                        <p data-i18n="optimizer.desc">A PC optimizer that shows its work. It scans first and lists exactly what will change. After you press Apply, it reads every value back from Windows and shows it before and after. Your original values are saved, so you can undo it all, even after a restart. It never turns off Defender or Windows Update.</p>
+                        <p class="result"><strong>39</strong> <span data-i18n="optimizer.result">Windows settings, each with its effect and its downside explained</span></p>
+                        <ul class="chips stagger"><li>C#</li><li>WPF</li><li>Windows API</li></ul>
+                        <div class="actions">
+                            <a class="link" href="https://github.com/marchez-z/PC-Optimizer" target="_blank" rel="noopener"><span data-i18n="projects.code">View the code</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+                        </div>
+                    </article>
+                    <article class="project reveal">
+                        <h3 class="project-title draw-line">RGB Control</h3>
+                        <p class="project-kind" data-i18n="rgb.kind">Windows app for my own PC</p>
+                        <p data-i18n="rgb.desc">One app for the lights in my PC and its small USB stats screen. It changes the lighting when a game starts, and if the motherboard’s own software takes the lights over, it notices and takes them back. Its own code talks to OpenRGB, which drives the lights, and to the screen, message by message, with no ready-made library.</p>
+                        <p class="result"><strong>1&nbsp;s</strong> <span data-i18n="rgb.result">between live CPU and GPU temperature updates on the screen</span></p>
+                        <ul class="chips stagger"><li>Python</li><li>Tkinter</li><li>Sockets</li><li>OpenRGB</li><li>ADB</li></ul>
+                    </article>
+                    <article class="project reveal">
                         <h3 class="project-title draw-line">Roulette table</h3>
                         <p class="project-kind" data-i18n="roulette.kind">Browser game and simulator, no real money</p>
-                        <p data-i18n="roulette.desc">A playable roulette table with a strategy lab. It runs betting systems such as Martingale and Fibonacci over many simulated sessions, on the same sequence of spins, and charts why none of them beats the house.</p>
+                        <p data-i18n="roulette.desc">Can a betting system beat roulette? Play the table yourself, then let the strategy lab answer. It runs Martingale, Fibonacci and others on the same sequence of spins, over many simulated sessions, and charts the longest losing runs and how often you go broke.</p>
                         <p class="result"><strong data-i18n="roulette.figure">2.70%</strong> <span data-i18n="roulette.result">house edge on a European wheel, whichever system you play</span></p>
                         <ul class="chips stagger"><li>Python</li><li data-i18n="roulette.sim">Simulation</li><li data-i18n="roulette.stats">Statistics</li><li data-i18n="roulette.viz">Data visualization</li></ul>
                         <div class="actions">
@@ -220,7 +237,7 @@
         </div>
     </footer>
 
-    <script src="script.js?v=7"></script>
-    <script src="machine.js?v=7"></script>
+    <script src="script.js?v=8"></script>
+    <script src="machine.js?v=8"></script>
 </body>
 </html>

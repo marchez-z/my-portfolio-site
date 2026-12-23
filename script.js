@@ -18,15 +18,23 @@ const IT = {
     'hero.projects': 'Guarda i progetti',
     'hero.contact': 'Contattami',
 
-    'projects.title': 'Progetti',
+    'projects.title': 'Cosa ho costruito',
     'projects.code': 'Guarda il codice',
 
     'chrono.kind': 'Progetto di squadra per un hackathon',
-    'chrono.desc': 'Fotografi un monumento di Roma, scegli un’epoca e lo vedi ricostruito dalla stessa angolazione. Claude riconosce il monumento e spiega cosa è cambiato usando solo schede storiche verificate; un modello generativo ridisegna la scena dalla mappa di profondità della foto.',
+    'chrono.desc': 'Fotografi un monumento di Roma, scegli un’epoca e vedi la stessa inquadratura come poteva essere allora. Una guida AI non deve inventarsi la storia: Claude può scegliere solo tra cinque monumenti che abbiamo documentato, oppure rispondere «sconosciuto», e spiega cosa è cambiato usando solo quelle schede. Poi FLUX ridisegna la scena sulla mappa di profondità della foto, così l’angolazione resta identica.',
     'chrono.result': 'foto di test riconosciute correttamente, su cinque monumenti',
 
+    'optimizer.kind': 'App per PC da gaming con Windows 11, versione di prova',
+    'optimizer.desc': 'Un ottimizzatore che fa vedere cosa fa. Prima analizza il PC ed elenca esattamente cosa cambierà. Dopo che premi Applica, rilegge ogni valore da Windows e lo mostra prima e dopo. I valori originali vengono salvati, quindi puoi annullare tutto, anche dopo un riavvio. Non disattiva mai Defender o Windows Update.',
+    'optimizer.result': 'impostazioni di Windows, ognuna con effetti e svantaggi spiegati',
+
+    'rgb.kind': 'App Windows per il mio PC',
+    'rgb.desc': 'Un’unica app per le luci del mio PC e per il suo piccolo schermo USB con le statistiche. Cambia l’illuminazione quando parte un gioco e, se il software della scheda madre prende il controllo delle luci, se ne accorge e lo riprende. Il suo codice parla con OpenRGB, che comanda le luci, e con lo schermo, messaggio per messaggio, senza librerie già pronte.',
+    'rgb.result': 'tra un aggiornamento e l’altro delle temperature di CPU e GPU sullo schermo',
+
     'roulette.kind': 'Gioco e simulatore nel browser, senza soldi veri',
-    'roulette.desc': 'Un tavolo da roulette giocabile con un laboratorio di strategie. Prova sistemi di puntata come Martingala e Fibonacci su molte sessioni simulate, con la stessa sequenza di giri, e mostra con i grafici perché nessuno batte il banco.',
+    'roulette.desc': 'Un sistema di puntata può battere la roulette? Gioca tu al tavolo, poi lascia rispondere il laboratorio di strategie. Prova Martingala, Fibonacci e altri sulla stessa sequenza di giri, in molte sessioni simulate, e mostra con i grafici le serie di perdite più lunghe e quanto spesso si finisce al verde.',
     'roulette.figure': '2,70%',
     'roulette.result': 'vantaggio del banco sulla ruota europea, qualunque sistema tu usi',
     'roulette.sim': 'Simulazione',
