@@ -20,6 +20,7 @@
     --gutter: clamp(1rem, 5vw, 5.5rem);
     --section-space: clamp(5rem, 12vw, 9rem);
     --header-h: 68px;
+    --rule-width: calc(100% - var(--gutter) * 2);
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -59,7 +60,6 @@
 }
 
 html {
-    scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-h) + 1rem);
     -webkit-text-size-adjust: 100%;
 }
@@ -72,7 +72,6 @@ body {
     background: var(--bg);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::selection {
@@ -396,7 +395,7 @@ em {
 .section-grid,
 .contact .container,
 .footer-inner {
-    background: linear-gradient(var(--line), var(--line)) no-repeat center top / calc(100% - var(--gutter) * 2) 1px;
+    background: linear-gradient(var(--line), var(--line)) no-repeat var(--gutter) top / var(--rule-width) 1px;
 }
 
 .section-head {
@@ -631,16 +630,11 @@ em {
 
 .contact-email svg {
     flex-shrink: 0;
-    transition: transform 0.25s var(--ease);
 }
 
 .contact-email:hover {
     color: var(--accent);
     border-color: var(--accent);
-}
-
-.contact-email:hover svg {
-    transform: translate(3px, -3px);
 }
 
 .contact-links {
@@ -682,32 +676,169 @@ em {
 }
 
 /* ============================================
-   REVEAL ANIMATION
+   MOTION
+   Everything here is opt-in: with reduced motion (or in print)
+   none of it applies and all content is simply visible.
+   script.js adds .is-visible on scroll and sets --i (item index).
    ============================================ */
-.js .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+@media screen and (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Reveal on scroll: whole blocks, list items, or heading words */
+    .js .reveal,
+    .js .stagger > *,
+    .js .rise-words .word {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+
+    .js .stagger > * {
+        transition-delay: calc(var(--i) * 70ms);
+    }
+
+    .rise-words .word {
+        display: inline-block;
+    }
+
+    .js .rise-words .word {
+        transform: translateY(0.45em) rotate(3deg);
+        transform-origin: left bottom;
+        transition-delay: calc(100ms + var(--i) * 60ms);
+    }
+
+    .js .hero-bottom.reveal {
+        transition-delay: 0.6s;
+    }
+
+    .js .reveal.is-visible,
+    .js .stagger.is-visible > *,
+    .js .rise-words.is-visible .word {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Section dividers draw from left to right */
+    .js .draw-line {
+        background-size: 0 1px;
+        transition: background-size 1.2s var(--ease);
+    }
+
+    .js .draw-line.is-visible {
+        background-size: var(--rule-width) 1px;
+    }
+
+    /* Status dot pulse */
+    .status-dot::after {
+        content: '';
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--accent);
+        animation: pulse 2.4s ease-out infinite;
+    }
+
+    /* Arrow icons follow the pointer's intent */
+    :is(.btn, .contact-links a, .contact-email) svg {
+        transition: transform 0.25s var(--ease);
+    }
+
+    :is(.btn, .contact-links a, .contact-email):hover svg {
+        transform: translate(3px, -3px);
+    }
+
+    .btn:active {
+        transform: scale(0.97);
+    }
+
+    /* Theme transition: the new theme grows from the toggle button */
+    ::view-transition-old(root) {
+        animation: none;
+    }
+
+    ::view-transition-new(root) {
+        mix-blend-mode: normal;
+        animation: theme-spread 0.6s ease-in-out;
+    }
+
+    /* Elements switch color at once, so only the spread is animated */
+    :root:active-view-transition * {
+        transition: none;
+    }
+
+    /* Scroll-linked effects, in browsers that support them */
+    @supports (animation-timeline: scroll()) {
+        .header::after {
+            content: '';
+            position: absolute;
+            inset: auto 0 -1px;
+            height: 2px;
+            background: var(--accent);
+            transform-origin: left;
+            animation: progress linear both;
+            animation-timeline: scroll(root);
+        }
+
+        .hero .container {
+            animation: hero-exit linear both;
+            animation-timeline: view();
+            animation-range: exit 40% exit 100%;
+        }
+    }
 }
 
-.js .reveal.is-visible {
-    opacity: 1;
-    transform: none;
+/* Active nav pill grows in behind its label (desktop nav only) */
+@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+    .nav-link {
+        position: relative;
+    }
+
+    .nav-link.active {
+        background: none;
+    }
+
+    .nav-link::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: var(--bg-soft);
+        opacity: 0;
+        transform: scaleX(0.6);
+        transition: opacity 0.3s ease, transform 0.4s var(--ease);
+    }
+
+    .nav-link.active::before {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes pulse {
+    from { transform: scale(1); opacity: 0.6; }
+    70%, to { transform: scale(3); opacity: 0; }
+}
+
+@keyframes theme-spread {
+    from { clip-path: circle(0 at var(--toggle-x) var(--toggle-y)); }
+    to { clip-path: circle(150vmax at var(--toggle-x) var(--toggle-y)); }
+}
+
+@keyframes progress {
+    from { transform: scaleX(0); }
+}
+
+@keyframes hero-exit {
+    to { opacity: 0.3; transform: translateY(2rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
     *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
-    }
-
-    .js .reveal {
-        opacity: 1;
-        transform: none;
     }
 }
 

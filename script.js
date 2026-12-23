@@ -88,6 +88,26 @@ htmlNodes.forEach(el => { el.dataset.en = el.innerHTML.trim(); });
 ariaNodes.forEach(el => { el.dataset.en = el.getAttribute('aria-label'); });
 const metaEn = metaDescription.content;
 
+// Wrap each word in a span so headings can animate word by word.
+function splitWords(el) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    let index = 0;
+    nodes.forEach(node => {
+        const parts = node.textContent.split(/(\s+)/).map(part => {
+            if (!part.trim()) return part;
+            const word = document.createElement('span');
+            word.className = 'word';
+            word.style.setProperty('--i', index++);
+            word.textContent = part;
+            return word;
+        });
+        node.replaceWith(...parts);
+    });
+}
+
 function setLanguage(lang) {
     const it = lang === 'it';
 
@@ -96,6 +116,7 @@ function setLanguage(lang) {
     });
     htmlNodes.forEach(el => {
         el.innerHTML = it ? (IT[el.dataset.i18nHtml] || el.dataset.en) : el.dataset.en;
+        splitWords(el);
     });
     ariaNodes.forEach(el => {
         el.setAttribute('aria-label', it ? (IT[el.dataset.i18nAria] || el.dataset.en) : el.dataset.en);
@@ -130,15 +151,29 @@ setLanguage(initialLanguage());
 // ============================================
 const themeToggle = document.getElementById('themeToggle');
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function currentTheme() {
     return root.getAttribute('data-theme') || (prefersDark.matches ? 'dark' : 'light');
 }
 
-themeToggle.addEventListener('click', () => {
+function toggleTheme() {
     const next = currentTheme() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
+}
+
+themeToggle.addEventListener('click', () => {
+    if (!document.startViewTransition || reducedMotion.matches) {
+        toggleTheme();
+        return;
+    }
+
+    // The new theme spreads out from the button (see THEME TRANSITION in the CSS).
+    const { left, top, width, height } = themeToggle.getBoundingClientRect();
+    root.style.setProperty('--toggle-x', `${left + width / 2}px`);
+    root.style.setProperty('--toggle-y', `${top + height / 2}px`);
+    document.startViewTransition(toggleTheme);
 });
 
 // ============================================
@@ -208,9 +243,11 @@ const revealObserver = new IntersectionObserver(entries => {
     });
 }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-document.querySelectorAll('.reveal').forEach((el, i) => {
-    // Stagger the hero elements on first load
-    if (el.closest('.hero')) el.style.transitionDelay = `${i * 90}ms`;
+document.querySelectorAll('.stagger').forEach(list => {
+    [...list.children].forEach((child, i) => child.style.setProperty('--i', i));
+});
+
+document.querySelectorAll('.reveal, .stagger, .rise-words, .draw-line').forEach(el => {
     revealObserver.observe(el);
 });
 
