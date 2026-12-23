@@ -3,76 +3,89 @@
 // English lives in the HTML; only Italian is defined here.
 // ============================================
 const IT = {
-    'meta.description': 'Leonardo Marchesini — AI Developer & Data Analyst in formazione presso ITS Digital Academy, a Verona.',
+    'meta.description': 'Leonardo Marchesini studia sviluppo AI e analisi dei dati all’ITS Digital Academy di Verona. Progetti, percorso e contatti.',
     'skip': 'Vai al contenuto',
     'theme': 'Cambia tema chiaro/scuro',
     'menu': 'Apri il menu',
 
+    'nav.projects': 'Progetti',
     'nav.about': 'Chi sono',
-    'nav.education': 'Formazione',
-    'nav.experience': 'Esperienza',
+    'nav.path': 'Percorso',
     'nav.skills': 'Competenze',
     'nav.contact': 'Contatti',
 
-    'hero.eyebrow': 'Verona, Italia · In cerca di uno stage',
-    'hero.title': 'Imparo a costruire <em>sistemi intelligenti</em> — e i dati che li alimentano.',
-    'hero.lede': 'Sono Leonardo, AI Developer & Data Analyst in formazione presso l’ITS Digital Academy di Verona. Porto con me una base in sistemi informativi aziendali, esperienza diretta nella gestione dei miei negozi e-commerce e una curiosità di sempre per come funziona la tecnologia.',
-    'hero.cta': 'Contattami',
+    'hero.title': 'Dai negozi online ai progetti con l’AI.',
+    'hero.lede': 'Sono Leonardo. Studio sviluppo AI e analisi dei dati all’ITS Digital Academy di Verona e costruisco progetti con Python e JavaScript.',
+    'hero.projects': 'Guarda i progetti',
+    'hero.contact': 'Scrivimi',
 
-    'about.p1': 'La tecnologia mi affascina da quando ero bambino: smontavo computer e smanettavo con i programmi molto prima di capire come funzionassero.',
-    'about.p2': 'Quella curiosità è diventata un percorso di studi tecnico. Oggi studio sviluppo AI e analisi dei dati all’ITS Digital Academy, lavorando a progetti che uniscono teoria e pratica.',
-    'about.p3': 'Parallelamente, gestire le mie attività e-commerce mi ha insegnato come la tecnologia crea valore concreto per un business — dai funnel di marketing ai dati di conversione. Cerco di portare entrambe le prospettive in tutto ciò che costruisco.',
+    'shot.alt': 'Un tiro a canestro: la parabola passa dal 2019, informatica aziendale a scuola, e dal 2023, i miei negozi online. La palla ora è al 2025, AI e dati all’ITS, diretta a canestro: il prossimo passo.',
+    'shot.diploma': 'Informatica aziendale',
+    'shot.shops': 'I miei negozi online',
+    'shot.its': 'AI e dati all’ITS',
+    'shot.next': 'Prossimo passo',
 
-    'facts.based': 'Base',
-    'facts.focus': 'Focus',
-    'facts.focusVal': 'AI & Analisi dati',
-    'facts.born': 'Nato nel',
-    'facts.off': 'Lontano dalla tastiera',
-    'facts.offVal': 'Oltre 15 anni di basket',
+    'projects.title': 'Cose che ho costruito',
+    'projects.code': 'Guarda il codice',
 
-    'edu.current': 'In corso',
-    'edu.its': 'Specializzazione biennale in AI development e data analysis, con approccio project-based: sviluppo di applicazioni reali su casi studio industriali.',
-    'edu.c1': 'Python avanzato',
-    'edu.c3': 'Statistica',
+    'chrono.kind': 'Progetto di squadra per un hackathon',
+    'chrono.desc': 'Fotografi un monumento di Roma, scegli un’epoca e lo vedi ricostruito dalla stessa angolazione. Claude riconosce il monumento e spiega cosa è cambiato usando solo schede storiche verificate; un modello generativo ridisegna la scena dalla mappa di profondità della foto.',
+    'chrono.result': 'foto di test riconosciute correttamente, su cinque monumenti',
+    'chrono.today': 'Oggi',
+    'chrono.then': 'Roma imperiale',
+    'chrono.slider': 'Confronta oggi con la Roma imperiale',
+
+    'roulette.kind': 'Gioco e simulatore nel browser, senza soldi veri',
+    'roulette.desc': 'Un tavolo da roulette giocabile con un laboratorio di strategie. Prova sistemi di puntata come Martingala e Fibonacci su molte sessioni simulate, con la stessa sequenza di giri, e mostra con i grafici perché nessuno batte il banco.',
+    'roulette.figure': '2,70%',
+    'roulette.result': 'vantaggio del banco sulla ruota europea, qualunque sistema tu usi',
+    'roulette.sim': 'Simulazione',
+    'roulette.play': 'Gioca',
+
+    'about.title': 'Mi piace capire come funzionano le cose',
+    'about.p1': 'Da bambino smontavo computer molto prima di capirli. Da lì sono arrivati un diploma in sistemi informativi aziendali e, oggi, l’AI e l’analisi dei dati.',
+    'about.p2': 'Nel mezzo ho gestito i miei negozi online. Scegliere i prodotti, trattare con i fornitori e pagare di tasca mia le pubblicità mi ha insegnato a guardare i numeri prima di fidarmi dell’istinto. È così che mi sono avvicinato ai dati.',
+    'about.p3': 'Lontano dalla tastiera: più di 15 anni di basket, volontariato, hardware e gaming.',
+
+    'path.title': 'Come sono arrivato qui',
+    'path.education': 'Formazione',
+    'path.experience': 'Lavoro',
+
+    'edu.its': 'Corso biennale basato su progetti: applicazioni sviluppate su casi studio industriali. Python, machine learning, statistica, SQL, data visualization e AI engineering.',
     'edu.course.title': 'Corso E-commerce & Dropshipping',
     'edu.course.org': 'Formazione specialistica privata',
-    'edu.course': 'Marketing digitale, gestione di piattaforme e-commerce e relazioni con fornitori internazionali.',
+    'edu.course': 'Marketing digitale, piattaforme e-commerce e rapporti con fornitori internazionali.',
     'edu.sia.title': 'Diploma in Sistemi Informativi Aziendali',
-    'edu.sia': 'Informatica applicata, economia aziendale, reti e gestione di basi di dati. Diplomato con 77/100.',
+    'edu.sia': 'Informatica applicata, economia aziendale, reti e basi di dati.',
 
-    'exp.ecom.title': 'Imprenditore E-commerce & Dropshipping',
+    'exp.ecom.title': 'Fondatore, negozi online',
     'exp.ecom.org': 'Attività in proprio',
-    'exp.ecom': 'Ho avviato e gestito in autonomia negozi online su piattaforme internazionali: selezione prodotti, negoziazione con i fornitori e ottimizzazione della supply chain, oltre alla pianificazione di campagne di marketing digitale con monitoraggio dei KPI e analisi delle conversioni.',
+    'exp.ecom': 'Ho avviato e gestito da solo negozi e-commerce: scelta dei prodotti, trattativa con i fornitori, supply chain, campagne pubblicitarie, monitoraggio di KPI e conversioni.',
     'exp.cs.title': 'Commesso / Customer Service',
     'exp.cs.org': 'Vari settori',
-    'exp.cs': 'Ruoli a contatto con il pubblico in ambienti dinamici e ad alto ritmo. Comunicazione efficace, gestione operativa e lavoro in team multifunzionali.',
-    'exp.staff.title': 'Animatore sportivo — Stage',
-    'exp.staff.org': 'Università degli Studi di Verona — Scienze Motorie',
-    'exp.staff': 'Ho organizzato attività ludico-educative per bambini in ambiente universitario, coordinandomi con il team e guidando la pianificazione del programma.',
+    'exp.cs': 'Lavoro a contatto con il pubblico in team dai ritmi veloci, compresa la gestione operativa quotidiana.',
+    'exp.staff.title': 'Animatore sportivo, stage',
+    'exp.staff.org': 'Università degli Studi di Verona, Scienze Motorie',
+    'exp.staff': 'Ho pianificato e guidato attività educative e ricreative per bambini.',
 
-    'skills.tech': 'Tecniche',
-    'skills.tools': 'VS Code, Linux (base)',
-    'skills.ecom': 'Store online, Ads, Analytics',
-    'skills.soft': 'Come lavoro',
-    'skills.s1': 'Teamwork e leadership sportiva',
-    'skills.s2': 'Problem solving analitico',
-    'skills.s3': 'Comunicazione e customer care',
-    'skills.s4': 'Proattività e spirito imprenditoriale',
-    'skills.s5': 'Adattabilità e pensiero critico',
+    'skills.title': 'Cosa uso, e dove l’ho usato',
+    'skills.python': 'Chrono-Lens, il simulatore di roulette, i corsi ITS',
+    'skills.ai': 'Modelli AI',
+    'skills.aiVal': 'Riconoscimento di immagini con output strutturato, generazione guidata dalla profondità',
+    'skills.data': 'Dati',
+    'skills.dataVal': 'SQL, statistica, machine learning e visualizzazione, in corso di studio all’ITS',
+    'skills.web': 'HTML, CSS e JavaScript: il tavolo da roulette e questo sito, senza framework',
+    'skills.business': 'Business',
+    'skills.businessVal': 'Negozi online, pubblicità, analytics e assistenza clienti',
+    'skills.tools': 'Strumenti',
+    'skills.toolsVal': 'Git e GitHub, VS Code, Linux (base), MS Office, Google Workspace',
     'skills.lang': 'Lingue',
-    'skills.it': 'Italiano — madrelingua',
-    'skills.en': 'Inglese — avanzato',
-    'skills.interests': 'Interessi',
-    'skills.i1': 'Basket agonistico (15+ anni)',
-    'skills.i2': 'Intelligenza artificiale e tecnologia',
-    'skills.i3': 'Volontariato',
-    'skills.i4': 'Hardware e gaming',
+    'skills.langVal': 'Italiano (madrelingua), inglese (avanzato)',
 
-    'contact.eyebrow': 'Contatti',
-    'contact.title': 'Costruiamo qualcosa <em>insieme.</em>',
-    'contact.lede': 'Cerco uno stage o una collaborazione in ambito AI, data analysis o sviluppo software, per mettere in pratica ciò che sto imparando all’ITS su progetti reali. Il modo più rapido per raggiungermi è l’email.',
-
-    'footer': 'Progettato e realizzato a Verona.'
+    'contact.title': 'Vuoi parlarne? Passami la palla.',
+    'contact.lede': 'Mi interessano AI, analisi dei dati e sviluppo software, in italiano o in inglese. L’email è il modo più rapido per raggiungermi.',
+    'contact.copy': 'Copia indirizzo',
+    'contact.copied': 'Copiato'
 };
 
 const root = document.documentElement;
@@ -80,22 +93,30 @@ const metaDescription = document.querySelector('meta[name="description"]');
 
 // Capture the English originals once so we can switch back.
 const textNodes = document.querySelectorAll('[data-i18n]');
-const htmlNodes = document.querySelectorAll('[data-i18n-html]');
 const ariaNodes = document.querySelectorAll('[data-i18n-aria]');
 
 textNodes.forEach(el => { el.dataset.en = el.textContent.trim(); });
-htmlNodes.forEach(el => { el.dataset.en = el.innerHTML.trim(); });
 ariaNodes.forEach(el => { el.dataset.en = el.getAttribute('aria-label'); });
 const metaEn = metaDescription.content;
+
+// Wrap each word in a span so headings can animate word by word.
+function splitWords(el) {
+    const words = el.textContent.split(' ').map((text, i) => {
+        const word = document.createElement('span');
+        word.className = 'word';
+        word.style.setProperty('--i', i);
+        word.textContent = text;
+        return word;
+    });
+    el.replaceChildren(...words.flatMap(word => [word, ' ']));
+}
 
 function setLanguage(lang) {
     const it = lang === 'it';
 
     textNodes.forEach(el => {
         el.textContent = it ? (IT[el.dataset.i18n] || el.dataset.en) : el.dataset.en;
-    });
-    htmlNodes.forEach(el => {
-        el.innerHTML = it ? (IT[el.dataset.i18nHtml] || el.dataset.en) : el.dataset.en;
+        if (el.classList.contains('rise-words')) splitWords(el);
     });
     ariaNodes.forEach(el => {
         el.setAttribute('aria-label', it ? (IT[el.dataset.i18nAria] || el.dataset.en) : el.dataset.en);
@@ -130,15 +151,29 @@ setLanguage(initialLanguage());
 // ============================================
 const themeToggle = document.getElementById('themeToggle');
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function currentTheme() {
     return root.getAttribute('data-theme') || (prefersDark.matches ? 'dark' : 'light');
 }
 
-themeToggle.addEventListener('click', () => {
+function toggleTheme() {
     const next = currentTheme() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
+}
+
+themeToggle.addEventListener('click', () => {
+    if (!document.startViewTransition || reducedMotion.matches) {
+        toggleTheme();
+        return;
+    }
+
+    // The new theme spreads out from the button (see THEME TRANSITION in the CSS).
+    const { left, top, width, height } = themeToggle.getBoundingClientRect();
+    root.style.setProperty('--toggle-x', `${left + width / 2}px`);
+    root.style.setProperty('--toggle-y', `${top + height / 2}px`);
+    document.startViewTransition(toggleTheme);
 });
 
 // ============================================
@@ -208,10 +243,42 @@ const revealObserver = new IntersectionObserver(entries => {
     });
 }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-document.querySelectorAll('.reveal').forEach((el, i) => {
-    // Stagger the hero elements on first load
-    if (el.closest('.hero')) el.style.transitionDelay = `${i * 90}ms`;
+document.querySelectorAll('.stagger').forEach(list => {
+    [...list.children].forEach((child, i) => child.style.setProperty('--i', i));
+});
+
+document.querySelectorAll('.reveal, .stagger, .rise-words, .draw-line').forEach(el => {
     revealObserver.observe(el);
+});
+
+// ============================================
+// CHRONO-LENS BEFORE/AFTER SLIDER
+// ============================================
+const eraRange = document.getElementById('eraRange');
+const eraClipRect = document.getElementById('eraClipRect');
+const eraHandle = document.getElementById('eraHandle');
+
+eraRange.addEventListener('input', () => {
+    const x = eraRange.value * 5.6; // percent of the 560-wide drawing
+    eraClipRect.setAttribute('x', x);
+    eraHandle.setAttribute('transform', `translate(${x})`);
+});
+
+// ============================================
+// COPY EMAIL
+// ============================================
+const copyEmail = document.getElementById('copyEmail');
+
+copyEmail.addEventListener('click', async () => {
+    const email = document.querySelector('.contact-email').textContent;
+    const label = () => (root.lang === 'it' ? IT['contact.copy'] : copyEmail.dataset.en);
+    try {
+        await navigator.clipboard.writeText(email);
+    } catch (e) {
+        return; // clipboard blocked: the address is visible and selectable
+    }
+    copyEmail.textContent = root.lang === 'it' ? IT['contact.copied'] : 'Copied';
+    setTimeout(() => { copyEmail.textContent = label(); }, 2000);
 });
 
 // ============================================

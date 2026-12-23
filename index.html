@@ -6,23 +6,23 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Leonardo Marchesini</title>
-    <meta name="description" content="Leonardo Marchesini — AI Developer & Data Analyst in training at ITS Digital Academy, based in Verona, Italy.">
+    <meta name="description" content="Leonardo Marchesini studies AI development and data analysis at ITS Digital Academy in Verona, Italy. Projects, background and contact.">
     <link rel="canonical" href="https://www.marchesinileonardo.com/">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Leonardo Marchesini">
-    <meta property="og:description" content="AI Developer & Data Analyst in training, based in Verona, Italy.">
+    <meta property="og:description" content="AI and data analysis student in Verona, Italy. See my projects.">
     <meta property="og:url" content="https://www.marchesinileonardo.com/">
 
     <meta name="color-scheme" content="light dark">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1b18'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-style='italic' fill='%23f6f4ee' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1d21'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='%23ff7f45' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
 
     <!-- Apply saved theme before paint to avoid a flash -->
     <script src="theme-init.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -32,15 +32,13 @@
     <!-- HEADER -->
     <header class="header" id="header">
         <div class="container header-inner">
-            <a href="#top" class="wordmark" aria-label="Leonardo Marchesini — home">
-                Leonardo <em>Marchesini</em>
-            </a>
+            <a href="#top" class="wordmark" aria-label="Leonardo Marchesini — home">Leonardo <em>Marchesini</em></a>
 
             <nav class="nav" id="siteNav" aria-label="Primary">
-                <ul class="nav-list" id="navList">
+                <ul class="nav-list">
+                    <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a></li>
                     <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
-                    <li><a href="#education" class="nav-link" data-i18n="nav.education">Education</a></li>
-                    <li><a href="#experience" class="nav-link" data-i18n="nav.experience">Experience</a></li>
+                    <li><a href="#path" class="nav-link" data-i18n="nav.path">Path</a></li>
                     <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a></li>
                     <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
                 </ul>
@@ -52,8 +50,8 @@
                     <button type="button" class="lang-btn" data-lang="it" aria-pressed="false">IT</button>
                 </div>
                 <button type="button" class="icon-btn" id="themeToggle" data-i18n-aria="theme" aria-label="Toggle color theme">
-                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
                 </button>
                 <button type="button" class="icon-btn menu-btn" id="menuToggle" aria-expanded="false" aria-controls="siteNav" data-i18n-aria="menu" aria-label="Open menu">
                     <span></span><span></span>
@@ -65,274 +63,213 @@
     <main id="main">
         <!-- HERO -->
         <section class="hero" id="top">
-            <div class="container">
-                <p class="eyebrow reveal">
-                    <span class="status-dot" aria-hidden="true"></span>
-                    <span data-i18n="hero.eyebrow">Verona, Italy · Looking for an internship</span>
-                </p>
-                <h1 class="hero-title reveal" data-i18n-html="hero.title">
-                    Learning to build <em>intelligent systems</em> — and the data that feeds them.
-                </h1>
-                <div class="hero-bottom reveal">
-                    <p class="hero-lede" data-i18n="hero.lede">
-                        I'm Leonardo, an AI Developer &amp; Data Analyst in training at ITS Digital Academy in Verona. I bring a background in business information systems, hands-on experience running my own e-commerce stores, and a lifelong curiosity for how technology works.
-                    </p>
-                    <div class="hero-actions">
-                        <a href="#contact" class="btn btn-primary" data-i18n="hero.cta">Get in touch</a>
-                        <a href="https://www.linkedin.com/in/leonardo-marchesini-2a6459319/" class="btn btn-ghost" target="_blank" rel="noopener">
-                            <span>LinkedIn</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-                        </a>
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <h1 class="hero-title rise-words" data-i18n="hero.title">From running online shops to building with AI.</h1>
+                    <p class="hero-lede reveal" data-i18n="hero.lede">I'm Leonardo. I study AI development and data analysis at ITS Digital Academy in Verona, and I build things with Python and JavaScript.</p>
+                    <div class="actions reveal">
+                        <a href="#projects" class="btn btn-primary" data-i18n="hero.projects">See my projects</a>
+                        <a href="#contact" class="btn btn-ghost" data-i18n="hero.contact">Write to me</a>
                     </div>
                 </div>
+
+                <!-- Career so far, drawn as a shot on its way to the hoop -->
+                <svg class="shot" viewBox="0 -50 640 650" role="img" data-i18n-aria="shot.alt" aria-label="A basketball shot whose arc passes 2019, business IT at school, then 2023, my own online shops. The ball is now at 2025, AI and data at ITS, heading for the hoop: what's next.">
+                    <rect class="shot-floor" x="-3000" y="500" width="6000" height="600"/>
+                    <path class="shot-key" d="M300 510H570L660 610H190Z"/>
+                    <g class="shot-stand">
+                        <path d="M598 505V190H562"/>
+                        <rect class="shot-pad" x="584" y="390" width="28" height="130" rx="6"/>
+                    </g>
+                    <rect class="shot-board" x="552" y="96" width="14" height="128" rx="3"/>
+                    <path class="shot-net" d="M488 212l14 58M508 212l5 58M528 212l-5 58M548 212l-14 58M491 230h54M497 250h42M502 270h32"/>
+                    <path class="shot-rim" d="M486 210H552"/>
+                    <path class="shot-todo" d="M337 62.6Q426.8 55 518 200"/>
+                    <path class="shot-done" d="M70 440Q202 74 337 62.6"/>
+                    <circle class="shot-dot" cx="123" cy="308" r="9"/>
+                    <circle class="shot-dot" cx="219" cy="142" r="9"/>
+                    <g transform="translate(337 63)">
+                        <g class="ball-x"><g class="ball-y">
+                            <circle class="ball" r="30"/>
+                            <path class="ball-seams" d="M-30 0H30M0-30V30M-21-21Q-4 0-21 21M21-21Q4 0 21 21"/>
+                        </g></g>
+                    </g>
+                    <g class="shot-labels">
+                        <text x="148" y="304"><tspan class="year">2019</tspan></text>
+                        <text x="148" y="330" data-i18n="shot.diploma">Business IT at school</text>
+                        <text x="244" y="164"><tspan class="year">2023</tspan></text>
+                        <text x="244" y="190" data-i18n="shot.shops">My own online shops</text>
+                        <text x="337" y="-8" text-anchor="middle"><tspan class="year">2025</tspan></text>
+                        <text x="337" y="18" text-anchor="middle" data-i18n="shot.its">AI &amp; data at ITS</text>
+                        <text x="570" y="376" text-anchor="end" class="year" data-i18n="shot.next">What's next</text>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section" id="projects">
+            <div class="container">
+                <h2 class="section-title reveal" data-i18n="projects.title">Things I've built</h2>
+
+                <article class="project">
+                    <figure class="project-art compare reveal">
+                        <svg viewBox="0 0 560 360" aria-hidden="true">
+                            <defs>
+                                <g id="temple">
+                                    <rect class="t-sky" width="560" height="360"/>
+                                    <path class="t-dome" d="M152 160A128 100 0 0 1 408 160Z"/>
+                                    <path class="t-shade" d="M300 61A128 100 0 0 1 408 160H330Q340 100 300 61Z"/>
+                                    <path class="t-roof" d="M100 192 280 106 460 192Z"/>
+                                    <path class="t-stone" d="M134 184 280 118 426 184ZM106 192H454V216H106ZM92 320H468V334H92ZM72 334H488V360H72Z"/>
+                                    <path class="t-inside" d="M118 216H442V320H118Z"/>
+                                    <path class="t-column" d="M118 216h24v104h-24zm43 0h24v104h-24zm43 0h24v104h-24zm43 0h24v104h-24zm43 0h24v104h-24zm43 0h24v104h-24zm43 0h24v104h-24zm43 0h24v104h-24z"/>
+                                    <path class="t-shade" d="M134 216h8v104h-8zm43 0h8v104h-8zm43 0h8v104h-8zm43 0h8v104h-8zm43 0h8v104h-8zm43 0h8v104h-8zm43 0h8v104h-8zm43 0h8v104h-8zM106 210H454V216H106ZM72 354H488V360H72Z"/>
+                                </g>
+                                <clipPath id="eraClip"><rect id="eraClipRect" x="280" width="560" height="360"/></clipPath>
+                            </defs>
+                            <use href="#temple" class="era-today"/>
+                            <g clip-path="url(#eraClip)"><use href="#temple" class="era-then"/></g>
+                            <g id="eraHandle" class="era-handle" transform="translate(280)">
+                                <path d="M0 0V360"/>
+                                <circle cy="180" r="20"/>
+                                <path class="era-arrows" d="M-5-6-11 0-5 6M5-6 11 0 5 6" transform="translate(0 180)"/>
+                            </g>
+                        </svg>
+                        <span class="era-label" data-i18n="chrono.today">Today</span>
+                        <span class="era-label era-label-then" data-i18n="chrono.then">Imperial Rome</span>
+                        <input type="range" id="eraRange" min="0" max="100" value="50" data-i18n-aria="chrono.slider" aria-label="Compare today with imperial Rome">
+                    </figure>
+                    <div class="project-text reveal">
+                        <h3 class="project-title">Chrono-Lens</h3>
+                        <p class="project-kind" data-i18n="chrono.kind">Team hackathon project</p>
+                        <p data-i18n="chrono.desc">Photograph a monument in Rome, pick an era, and see it reconstructed from the same angle. Claude recognises the monument and explains what changed using only checked historical notes; an image model redraws the scene from the photo's depth map.</p>
+                        <p class="result"><strong>15/15</strong> <span data-i18n="chrono.result">test photos recognised correctly, across five monuments</span></p>
+                        <ul class="chips stagger"><li>Python</li><li>Streamlit</li><li>Claude</li><li>FLUX.1 Depth</li><li>Pydantic</li></ul>
+                        <div class="actions">
+                            <a class="link" href="https://github.com/marchez-z/HACKATON" target="_blank" rel="noopener"><span data-i18n="projects.code">View the code</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <div class="project-art felt reveal" aria-hidden="true"><div class="wheel"></div></div>
+                    <div class="project-text reveal">
+                        <h3 class="project-title">Roulette table</h3>
+                        <p class="project-kind" data-i18n="roulette.kind">Browser game and simulator, no real money</p>
+                        <p data-i18n="roulette.desc">A playable roulette table with a strategy lab. It runs betting systems such as Martingale and Fibonacci over many simulated sessions, on the same sequence of spins, and charts why none of them beats the house.</p>
+                        <p class="result"><strong data-i18n="roulette.figure">2.70%</strong> <span data-i18n="roulette.result">house edge on a European wheel, whichever system you play</span></p>
+                        <ul class="chips stagger"><li>JavaScript</li><li>HTML / CSS</li><li>Python</li><li data-i18n="roulette.sim">Simulation</li></ul>
+                        <div class="actions">
+                            <a class="btn btn-primary" href="https://marchez-z.github.io/roulette-table/" target="_blank" rel="noopener" data-i18n="roulette.play">Play it</a>
+                            <a class="link" href="https://github.com/marchez-z/roulette-table" target="_blank" rel="noopener"><span data-i18n="projects.code">View the code</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
         <!-- ABOUT -->
-        <section class="section" id="about">
-            <div class="container section-grid">
-                <header class="section-head">
-                    <span class="section-num">01</span>
-                    <h2 class="section-title" data-i18n="nav.about">About</h2>
-                </header>
-
-                <div class="section-body">
-                    <div class="prose reveal">
-                        <p class="lead" data-i18n="about.p1">
-                            I've been fascinated by technology since I was a kid — taking computers apart and poking at software long before I understood how any of it worked.
-                        </p>
-                        <p data-i18n="about.p2">
-                            That curiosity turned into a technical education. Today I'm studying AI development and data analysis at ITS Digital Academy, building projects that connect theory with practice.
-                        </p>
-                        <p data-i18n="about.p3">
-                            Alongside school, running my own e-commerce businesses taught me how technology creates real business value — from marketing funnels to conversion data. I try to bring both perspectives to everything I build.
-                        </p>
-                    </div>
-
-                    <dl class="facts reveal">
-                        <div class="fact">
-                            <dt data-i18n="facts.based">Based in</dt>
-                            <dd>Verona, IT</dd>
-                        </div>
-                        <div class="fact">
-                            <dt data-i18n="facts.focus">Focus</dt>
-                            <dd data-i18n="facts.focusVal">AI &amp; Data Analysis</dd>
-                        </div>
-                        <div class="fact">
-                            <dt data-i18n="facts.born">Born</dt>
-                            <dd>2004</dd>
-                        </div>
-                        <div class="fact">
-                            <dt data-i18n="facts.off">Off the keyboard</dt>
-                            <dd data-i18n="facts.offVal">15+ years of basketball</dd>
-                        </div>
-                    </dl>
+        <section class="section section-soft" id="about">
+            <div class="container split">
+                <h2 class="section-title reveal" data-i18n="about.title">I like knowing how things work</h2>
+                <div class="prose reveal">
+                    <p data-i18n="about.p1">As a kid I took computers apart long before I understood them. That turned into a diploma in business information systems, and now into AI and data analysis.</p>
+                    <p data-i18n="about.p2">In between I ran my own online shops. Choosing products, dealing with suppliers and paying for my own ads taught me to check the numbers before trusting a hunch. That's what drew me to data.</p>
+                    <p data-i18n="about.p3">Away from the keyboard: more than 15 years of basketball, volunteering, PC hardware and gaming.</p>
                 </div>
             </div>
         </section>
 
-        <!-- EDUCATION -->
-        <section class="section" id="education">
-            <div class="container section-grid">
-                <header class="section-head">
-                    <span class="section-num">02</span>
-                    <h2 class="section-title" data-i18n="nav.education">Education</h2>
-                </header>
-
-                <ol class="entries section-body">
-                    <li class="entry reveal">
-                        <div class="entry-meta">
-                            <span class="entry-date">2025 — 2027</span>
-                            <span class="badge" data-i18n="edu.current">In progress</span>
-                        </div>
-                        <div class="entry-main">
-                            <h3 class="entry-title">AI Developer &amp; Data Analyst</h3>
-                            <p class="entry-org">ITS Digital Academy “Mario Volpato”</p>
-                            <p class="entry-desc" data-i18n="edu.its">
-                                A two-year specialization in AI development and data analysis, with a project-based approach: building real applications on industrial case studies.
-                            </p>
-                            <ul class="chips" aria-label="Core curriculum">
-                                <li data-i18n="edu.c1">Advanced Python</li>
-                                <li>Machine Learning</li>
-                                <li data-i18n="edu.c3">Statistics</li>
-                                <li>SQL</li>
-                                <li>Data Visualization</li>
-                                <li>AI Engineering</li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li class="entry reveal">
-                        <div class="entry-meta">
-                            <span class="entry-date">2023 — 2025</span>
-                        </div>
-                        <div class="entry-main">
-                            <h3 class="entry-title" data-i18n="edu.course.title">E-commerce &amp; Dropshipping Course</h3>
-                            <p class="entry-org" data-i18n="edu.course.org">Private specialist training</p>
-                            <p class="entry-desc" data-i18n="edu.course">
-                                Digital marketing, e-commerce platform management and relationships with international suppliers.
-                            </p>
-                        </div>
-                    </li>
-
-                    <li class="entry reveal">
-                        <div class="entry-meta">
-                            <span class="entry-date">2019 — 2024</span>
-                        </div>
-                        <div class="entry-main">
-                            <h3 class="entry-title" data-i18n="edu.sia.title">Diploma in Business Information Systems</h3>
-                            <p class="entry-org">I.T.C.S. Lorgna Pindemonte, Verona</p>
-                            <p class="entry-desc" data-i18n="edu.sia">
-                                Applied computer science, business economics, networking and database management. Graduated with 77/100.
-                            </p>
-                        </div>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- EXPERIENCE -->
-        <section class="section" id="experience">
-            <div class="container section-grid">
-                <header class="section-head">
-                    <span class="section-num">03</span>
-                    <h2 class="section-title" data-i18n="nav.experience">Experience</h2>
-                </header>
-
-                <ol class="entries section-body">
-                    <li class="entry reveal">
-                        <div class="entry-meta">
-                            <span class="entry-date">2023 — 2025</span>
-                        </div>
-                        <div class="entry-main">
-                            <h3 class="entry-title" data-i18n="exp.ecom.title">E-commerce &amp; Dropshipping Entrepreneur</h3>
-                            <p class="entry-org" data-i18n="exp.ecom.org">Self-employed</p>
-                            <p class="entry-desc" data-i18n="exp.ecom">
-                                Launched and ran online stores on international platforms on my own: product selection, supplier negotiation and supply-chain optimization, plus planning digital marketing campaigns and tracking KPIs and conversions.
-                            </p>
-                            <ul class="chips">
-                                <li>E-commerce</li>
-                                <li>Digital Marketing</li>
-                                <li>KPI &amp; Analytics</li>
-                                <li>Supply Chain</li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li class="entry reveal">
-                        <div class="entry-meta">
-                            <span class="entry-date">2022 — 2024</span>
-                        </div>
-                        <div class="entry-main">
-                            <h3 class="entry-title" data-i18n="exp.cs.title">Sales Assistant / Customer Service</h3>
-                            <p class="entry-org" data-i18n="exp.cs.org">Various sectors</p>
-                            <p class="entry-desc" data-i18n="exp.cs">
-                                Customer-facing roles in dynamic, fast-paced environments. Effective communication, day-to-day operations and teamwork in cross-functional teams.
-                            </p>
-                        </div>
-                    </li>
-
-                    <li class="entry reveal">
-                        <div class="entry-meta">
-                            <span class="entry-date">2021</span>
-                        </div>
-                        <div class="entry-main">
-                            <h3 class="entry-title" data-i18n="exp.staff.title">Sports Activity Leader — Internship</h3>
-                            <p class="entry-org" data-i18n="exp.staff.org">University of Verona — Sports Science</p>
-                            <p class="entry-desc" data-i18n="exp.staff">
-                                Organized educational and recreational activities for children in a university setting, coordinating with the team and taking the lead in planning the program.
-                            </p>
-                        </div>
-                    </li>
-                </ol>
+        <!-- PATH -->
+        <section class="section" id="path">
+            <div class="container">
+                <h2 class="section-title reveal" data-i18n="path.title">How I got here</h2>
+                <div class="path-grid">
+                    <div>
+                        <h3 class="path-heading draw-line" data-i18n="path.education">Education</h3>
+                        <ol>
+                            <li class="entry reveal">
+                                <p class="entry-date">2025 – 2027</p>
+                                <h4>AI Developer &amp; Data Analyst</h4>
+                                <p class="entry-org">ITS Digital Academy “Mario Volpato”</p>
+                                <p data-i18n="edu.its">Two-year, project-based course: applications built on industrial case studies. Python, machine learning, statistics, SQL, data visualization and AI engineering.</p>
+                            </li>
+                            <li class="entry reveal">
+                                <p class="entry-date">2023 – 2025</p>
+                                <h4 data-i18n="edu.course.title">E-commerce &amp; Dropshipping Course</h4>
+                                <p class="entry-org" data-i18n="edu.course.org">Private specialist training</p>
+                                <p data-i18n="edu.course">Digital marketing, e-commerce platforms and working with international suppliers.</p>
+                            </li>
+                            <li class="entry reveal">
+                                <p class="entry-date">2019 – 2024</p>
+                                <h4 data-i18n="edu.sia.title">Diploma in Business Information Systems</h4>
+                                <p class="entry-org">I.T.C.S. Lorgna Pindemonte, Verona</p>
+                                <p data-i18n="edu.sia">Applied computer science, business economics, networking and databases.</p>
+                            </li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3 class="path-heading draw-line" data-i18n="path.experience">Work</h3>
+                        <ol>
+                            <li class="entry reveal">
+                                <p class="entry-date">2023 – 2025</p>
+                                <h4 data-i18n="exp.ecom.title">Founder, online shops</h4>
+                                <p class="entry-org" data-i18n="exp.ecom.org">Self-employed</p>
+                                <p data-i18n="exp.ecom">Launched and ran e-commerce stores on my own: product selection, supplier negotiation, supply chain, ad campaigns, and tracking KPIs and conversions.</p>
+                            </li>
+                            <li class="entry reveal">
+                                <p class="entry-date">2022 – 2024</p>
+                                <h4 data-i18n="exp.cs.title">Sales Assistant / Customer Service</h4>
+                                <p class="entry-org" data-i18n="exp.cs.org">Various sectors</p>
+                                <p data-i18n="exp.cs">Customer-facing work in fast-paced teams, including day-to-day operations.</p>
+                            </li>
+                            <li class="entry reveal">
+                                <p class="entry-date">2021</p>
+                                <h4 data-i18n="exp.staff.title">Sports Activity Leader, internship</h4>
+                                <p class="entry-org" data-i18n="exp.staff.org">University of Verona, Sports Science</p>
+                                <p data-i18n="exp.staff">Planned and led educational and recreational activities for children.</p>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- SKILLS -->
-        <section class="section" id="skills">
-            <div class="container section-grid">
-                <header class="section-head">
-                    <span class="section-num">04</span>
-                    <h2 class="section-title" data-i18n="nav.skills">Skills</h2>
-                </header>
-
-                <div class="skills section-body">
-                    <div class="skill-group reveal">
-                        <h3 class="skill-title" data-i18n="skills.tech">Technical</h3>
-                        <dl class="skill-table">
-                            <div><dt>AI / ML</dt><dd>Python, Machine Learning, SQL</dd></div>
-                            <div><dt>Web / Dev</dt><dd>HTML / CSS, JavaScript</dd></div>
-                            <div><dt>Tools</dt><dd data-i18n="skills.tools">VS Code, Linux (basic)</dd></div>
-                            <div><dt>E-commerce</dt><dd data-i18n="skills.ecom">Online stores, Ads, Analytics</dd></div>
-                            <div><dt>Office</dt><dd>MS Office, Google Workspace</dd></div>
-                        </dl>
-                    </div>
-                    <div class="skill-group reveal">
-                        <h3 class="skill-title" data-i18n="skills.soft">How I work</h3>
-                        <ul>
-                            <li data-i18n="skills.s1">Teamwork &amp; leadership from sport</li>
-                            <li data-i18n="skills.s2">Analytical problem solving</li>
-                            <li data-i18n="skills.s3">Communication &amp; customer care</li>
-                            <li data-i18n="skills.s4">Proactivity &amp; entrepreneurial spirit</li>
-                            <li data-i18n="skills.s5">Adaptability &amp; critical thinking</li>
-                        </ul>
-                    </div>
-                    <div class="skill-group reveal">
-                        <h3 class="skill-title" data-i18n="skills.lang">Languages</h3>
-                        <ul>
-                            <li data-i18n="skills.it">Italian — native</li>
-                            <li data-i18n="skills.en">English — advanced</li>
-                        </ul>
-                    </div>
-                    <div class="skill-group reveal">
-                        <h3 class="skill-title" data-i18n="skills.interests">Interests</h3>
-                        <ul>
-                            <li data-i18n="skills.i1">Competitive basketball (15+ years)</li>
-                            <li data-i18n="skills.i2">Artificial intelligence &amp; tech</li>
-                            <li data-i18n="skills.i3">Volunteering</li>
-                            <li data-i18n="skills.i4">Hardware &amp; gaming</li>
-                        </ul>
-                    </div>
-                </div>
+        <section class="section section-court" id="skills">
+            <div class="container split">
+                <h2 class="section-title reveal" data-i18n="skills.title">What I use, and where I've used it</h2>
+                <dl class="skills stagger">
+                    <div><dt>Python</dt><dd data-i18n="skills.python">Chrono-Lens, the roulette simulator, ITS coursework</dd></div>
+                    <div><dt data-i18n="skills.ai">AI models</dt><dd data-i18n="skills.aiVal">Image recognition with structured output, depth-guided image generation</dd></div>
+                    <div><dt data-i18n="skills.data">Data</dt><dd data-i18n="skills.dataVal">SQL, statistics, machine learning and visualization, studying at ITS</dd></div>
+                    <div><dt>Web</dt><dd data-i18n="skills.web">HTML, CSS and JavaScript: the roulette table and this site, no frameworks</dd></div>
+                    <div><dt data-i18n="skills.business">Business</dt><dd data-i18n="skills.businessVal">Online stores, ads, analytics and customer care</dd></div>
+                    <div><dt data-i18n="skills.tools">Tools</dt><dd data-i18n="skills.toolsVal">Git and GitHub, VS Code, Linux (basic), MS Office, Google Workspace</dd></div>
+                    <div><dt data-i18n="skills.lang">Languages</dt><dd data-i18n="skills.langVal">Italian (native), English (advanced)</dd></div>
+                </dl>
             </div>
         </section>
 
         <!-- CONTACT -->
         <section class="section contact" id="contact">
             <div class="container">
-                <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
-                <h2 class="contact-title reveal" data-i18n-html="contact.title">Let's build something <em>together.</em></h2>
-                <p class="contact-lede reveal" data-i18n="contact.lede">
-                    I'm looking for an internship or collaboration in AI, data analysis or software development — somewhere to put what I'm learning at ITS to work on real projects. The fastest way to reach me is email.
-                </p>
-
-                <a href="mailto:marchesinileonardo04@gmail.com" class="contact-email reveal">
-                    marchesinileonardo04@gmail.com
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-                </a>
-
-                <ul class="contact-links reveal">
-                    <li>
-                        <a href="https://www.linkedin.com/in/leonardo-marchesini-2a6459319/" target="_blank" rel="noopener">
-                            <span>LinkedIn</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/marchez-z" target="_blank" rel="noopener">
-                            <span>GitHub</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-                        </a>
-                    </li>
-                </ul>
+                <h2 class="contact-title rise-words" data-i18n="contact.title">Want to talk? Pass me the ball.</h2>
+                <p class="contact-lede reveal" data-i18n="contact.lede">I'm interested in AI, data analysis and software development, in Italian or English. Email is the quickest way to reach me.</p>
+                <p class="reveal"><a href="mailto:marchesinileonardo04@gmail.com" class="contact-email">marchesinileonardo04@gmail.com</a></p>
+                <div class="actions reveal">
+                    <button type="button" class="btn btn-primary" id="copyEmail" data-i18n="contact.copy" aria-live="polite">Copy address</button>
+                    <a class="link" href="https://www.linkedin.com/in/leonardo-marchesini-2a6459319/" target="_blank" rel="noopener"><span>LinkedIn</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+                    <a class="link" href="https://github.com/marchez-z" target="_blank" rel="noopener"><span>GitHub</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+                </div>
             </div>
         </section>
     </main>
 
     <footer class="footer">
         <div class="container footer-inner">
-            <p>© <span id="year">2026</span> Leonardo Marchesini</p>
-            <p data-i18n="footer">Designed &amp; built in Verona.</p>
+            <p>© <span id="year">2026</span> Leonardo Marchesini, Verona</p>
             <nav class="footer-legal" aria-label="Legal">
                 <a href="privacy-policy.html">Privacy Policy</a>
                 <a href="cookie-policy.html">Cookie Policy</a>
