@@ -1,7 +1,6 @@
 // ============================================
 // HERO BALL
 // A basketball made of data points, spinning slowly.
-// Uses motionOn() from script.js: when animations are off it stands still.
 // ============================================
 {
     const canvas = document.getElementById('ball');
@@ -74,30 +73,23 @@
     }
 
     function draw(time) {
-        const moving = motionOn();
-        if (moving) {
-            const step = Math.min(time - lastTime, 50);
-            spin += step * 0.00022;
-            intro = Math.min(1, intro + step / INTRO_MS);
-            lean += (leanTarget - lean) * 0.06;
-        } else {
-            intro = 1;
-        }
+        const step = Math.min(time - lastTime, 50);
         lastTime = time;
+        spin += step * 0.00022;
+        intro = Math.min(1, intro + step / INTRO_MS);
+        lean += (leanTarget - lean) * 0.06;
 
         const spread = (1 - intro) ** 3;
         ctx.clearRect(0, 0, size, size);
         drawDots(skin, skinColor, 0.0098, spread);
         drawDots(seams, seamColor, 0.0062, spread);
-        if (moving && onScreen) frame = requestAnimationFrame(draw);
+        if (onScreen) frame = requestAnimationFrame(draw);
     }
 
     function restart() {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(draw);
     }
-
-    document.addEventListener('motionchange', restart);
 
     new ResizeObserver(() => {
         const ratio = Math.min(devicePixelRatio, 2);
