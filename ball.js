@@ -1,7 +1,7 @@
 // ============================================
 // HERO BALL
 // A basketball made of data points, spinning slowly.
-// Uses reducedMotion from script.js: when set, one still frame is drawn.
+// Uses motionOn() from script.js: when animations are off it stands still.
 // ============================================
 {
     const canvas = document.getElementById('ball');
@@ -41,11 +41,14 @@
     let size = 0;
     let lean = 0;       // follows the pointer
     let leanTarget = 0;
-    let startTime;
+    let spin = 0.5;
+    let intro = 0;      // 0 = dots scattered, 1 = ball assembled
+    let lastTime = 0;
+    let onScreen = true;
     let frame;
 
-    function drawDots(points, color, dotSize, spin, spread) {
-        const sinS = Math.sin(spin), cosS = Math.cos(spin);
+    function drawDots(points, color, dotSize, spread) {
+        const sinS = Math.sin(spin + lean), cosS = Math.cos(spin + lean);
         const sinT = Math.sin(TILT), cosT = Math.cos(TILT);
         const radius = size * 0.49;
 
@@ -71,22 +74,30 @@
     }
 
     function draw(time) {
-        startTime ??= time;
-        const elapsed = reducedMotion.matches ? INTRO_MS : time - startTime;
-        const spread = (1 - Math.min(1, elapsed / INTRO_MS)) ** 3;
-        lean += (leanTarget - lean) * 0.06;
-        const spin = 0.5 + (elapsed - INTRO_MS) * 0.00022 + lean;
+        const moving = motionOn();
+        if (moving) {
+            const step = Math.min(time - lastTime, 50);
+            spin += step * 0.00022;
+            intro = Math.min(1, intro + step / INTRO_MS);
+            lean += (leanTarget - lean) * 0.06;
+        } else {
+            intro = 1;
+        }
+        lastTime = time;
 
+        const spread = (1 - intro) ** 3;
         ctx.clearRect(0, 0, size, size);
-        drawDots(skin, skinColor, 0.0098, spin, spread);
-        drawDots(seams, seamColor, 0.0062, spin, spread);
-        frame = reducedMotion.matches ? 0 : requestAnimationFrame(draw);
+        drawDots(skin, skinColor, 0.0098, spread);
+        drawDots(seams, seamColor, 0.0062, spread);
+        if (moving && onScreen) frame = requestAnimationFrame(draw);
     }
 
     function restart() {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(draw);
     }
+
+    document.addEventListener('motionchange', restart);
 
     new ResizeObserver(() => {
         const ratio = Math.min(devicePixelRatio, 2);
@@ -98,8 +109,8 @@
 
     // Stop drawing while the ball is off screen
     new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) restart();
-        else cancelAnimationFrame(frame);
+        onScreen = entry.isIntersecting;
+        if (onScreen) restart();
     }).observe(canvas);
 
     document.getElementById('top').addEventListener('pointermove', event => {
