@@ -240,14 +240,15 @@ const copyEmail = document.getElementById('copyEmail');
 
 copyEmail.addEventListener('click', async () => {
     const email = document.querySelector('.contact-email').textContent;
-    const label = () => (root.lang === 'it' ? IT['contact.copy'] : copyEmail.dataset.en);
     try {
         await navigator.clipboard.writeText(email);
     } catch (e) {
         return; // clipboard blocked: the address is visible and selectable
     }
     copyEmail.textContent = root.lang === 'it' ? IT['contact.copied'] : 'Copied';
-    setTimeout(() => { copyEmail.textContent = label(); }, 2000);
+    setTimeout(() => {
+        copyEmail.textContent = root.lang === 'it' ? IT['contact.copy'] : copyEmail.dataset.en;
+    }, 2000);
 });
 
 // ============================================

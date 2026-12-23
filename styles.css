@@ -449,8 +449,9 @@ svg {
     gap: 2rem clamp(2rem, 6vw, 6rem);
 }
 
-/* PROJECTS */
-.projects {
+/* PROJECTS AND PATH: two columns */
+.projects,
+.path-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 3.5rem clamp(2rem, 6vw, 6rem);
@@ -494,10 +495,7 @@ svg {
 
 /* PATH */
 .path-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3rem clamp(2rem, 6vw, 6rem);
-    margin-top: clamp(2rem, 4vw, 3.5rem);
+    row-gap: 3rem;
 }
 
 .path-heading {
@@ -676,9 +674,6 @@ svg {
 
     .js .rise-words .word {
         display: inline-block;
-    }
-
-    .js .rise-words .word {
         transform: translateY(0.4em);
         transition-delay: calc(var(--i) * 60ms);
     }

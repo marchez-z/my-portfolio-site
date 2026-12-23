@@ -291,8 +291,8 @@
         const on = time > BUILT + 0.3 && !wantApart && apart === 0;
         power = clamp(power + (on ? seconds / 1.8 : -seconds / 0.35));
         turn += seconds * 9 * power;
-        network = power ? network + seconds * (power === 1 ? 1 : 0) : 0;
-        if (!on && !power) network = 0;
+        if (power === 1) network += seconds;
+        else if (!power) network = 0;
 
         button.hidden = time < BUILT + 0.3;
         if (time < BUILT) {
