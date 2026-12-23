@@ -1,24 +1,23 @@
 /* ============================================
    TOKENS
-   Forest green with lime. The hero is dark in both themes.
+   Black with violet. The hero is dark in both themes.
    ============================================ */
 :root {
     color-scheme: light dark;
 
     /* Fixed in both themes */
-    --forest: #0b2a21;
-    --moss: #4fa383;
-    --lime: #c9f26b;
+    --night: #0d0b12;
+    --violet: #b98cff;
 
     /* Follow the theme */
-    --bg: light-dark(#f7f8f1, #081d17);
-    --bg-soft: light-dark(#e9eedf, #0f2c23);
-    --bg-contact: light-dark(#0b2a21, #114034);
-    --ink: light-dark(#10231c, #f8f6f3);
-    --ink-muted: light-dark(#4c6057, #a5bdb1);
-    --line: light-dark(#cfd8c6, #24473b);
-    --accent: light-dark(#1b5c44, #c9f26b);
-    --on-accent: light-dark(#ffffff, #0b2a21);
+    --bg: light-dark(#faf8fd, #08070b);
+    --bg-soft: light-dark(#efe9f8, #131019);
+    --bg-contact: light-dark(#0d0b12, #1f1730);
+    --ink: light-dark(#17121f, #f6f3fa);
+    --ink-muted: light-dark(#5f566e, #aba2ba);
+    --line: light-dark(#d9d0e6, #2e2640);
+    --accent: light-dark(#6a2bd9, #b98cff);
+    --on-accent: light-dark(#ffffff, #0d0b12);
 
     --font: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
     --radius: 6px;
@@ -31,13 +30,13 @@
 /* Browsers from before 2024 get the light theme */
 @supports not (color: light-dark(#fff, #000)) {
     :root {
-        --bg: #f7f8f1;
-        --bg-soft: #e9eedf;
-        --bg-contact: #0b2a21;
-        --ink: #10231c;
-        --ink-muted: #4c6057;
-        --line: #cfd8c6;
-        --accent: #1b5c44;
+        --bg: #faf8fd;
+        --bg-soft: #efe9f8;
+        --bg-contact: #0d0b12;
+        --ink: #17121f;
+        --ink-muted: #5f566e;
+        --line: #d9d0e6;
+        --accent: #6a2bd9;
         --on-accent: #ffffff;
     }
 }
@@ -159,12 +158,12 @@ svg {
 .header:not(.scrolled),
 .hero,
 .contact {
-    --bg: var(--forest);
-    --ink: #fbf9f6;
-    --ink-muted: #b4cbbf;
+    --bg: var(--night);
+    --ink: #faf8fd;
+    --ink-muted: #b9b0c8;
     --line: rgb(255 255 255 / 0.3);
-    --accent: var(--lime);
-    --on-accent: var(--forest);
+    --accent: var(--violet);
+    --on-accent: var(--night);
 }
 
 .header:not(.scrolled) {
@@ -367,8 +366,8 @@ svg {
     flex: 1;
 }
 
-/* Drawn by surface.js */
-.hero-surface {
+/* Drawn by machine.js */
+.hero-machine {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -377,11 +376,30 @@ svg {
 
 .hero-text {
     position: relative;
-    max-width: min(46vw, 620px);
+    max-width: min(43.5vw, 580px);
+}
+
+.machine-bar {
+    position: absolute;
+    right: max(var(--gutter), (100% - 1240px) / 2);
+    bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+}
+
+.machine-bar .link {
+    color: var(--ink);
+}
+
+.machine-bar .link[hidden] {
+    display: none;
 }
 
 .hero-title {
-    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
     line-height: 1.04;
     letter-spacing: -0.03em;
 }
@@ -808,10 +826,21 @@ svg {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    /* The surface rolls below the text (PHONE_BAND in surface.js) */
+    /* The machine sits below the text (PHONE_BAND in machine.js) */
     .hero {
         min-height: 0;
-        padding-bottom: 340px;
+        padding-bottom: 530px;
+    }
+
+    .hero-machine {
+        height: calc(100% - 84px);
+    }
+
+    .machine-bar {
+        left: var(--gutter);
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: 74px;
     }
 
     .hero-text {
@@ -841,15 +870,16 @@ svg {
 
     .hero,
     .contact {
-        --ink: #10231c;
-        --ink-muted: #4c6057;
-        --line: #cfd8c6;
+        --ink: #17121f;
+        --ink-muted: #5f566e;
+        --line: #d9d0e6;
         min-height: 0;
         background: none;
     }
 
     .header,
-    .hero-surface,
+    .hero-machine,
+    .machine-bar,
     .actions .btn {
         display: none;
     }
