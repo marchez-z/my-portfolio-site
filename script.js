@@ -14,16 +14,10 @@ const IT = {
     'nav.skills': 'Competenze',
     'nav.contact': 'Contatti',
 
-    'hero.title': 'Dai negozi online ai progetti con l’AI.',
-    'hero.lede': 'Sono Leonardo. Studio sviluppo AI e analisi dei dati all’ITS Digital Academy di Verona e costruisco progetti con Python e JavaScript.',
+    'hero.title': 'Trasformo dati e AI in cose che puoi usare.',
+    'hero.lede': 'Sono Leonardo, studio AI e analisi dei dati a Verona. Prima gestivo i miei negozi online; ora sviluppo con Python e JavaScript.',
     'hero.projects': 'Guarda i progetti',
     'hero.contact': 'Scrivimi',
-
-    'shot.alt': 'Un tiro a canestro: la parabola passa dal 2019, informatica aziendale a scuola, e dal 2023, i miei negozi online. La palla ora è al 2025, AI e dati all’ITS, diretta a canestro: il prossimo passo.',
-    'shot.diploma': 'Informatica aziendale',
-    'shot.shops': 'I miei negozi online',
-    'shot.its': 'AI e dati all’ITS',
-    'shot.next': 'Prossimo passo',
 
     'projects.title': 'Cose che ho costruito',
     'projects.code': 'Guarda il codice',
