@@ -13,7 +13,7 @@ const IT = {
     'nav.skills': 'Competenze',
     'nav.contact': 'Contatti',
 
-    'hero.title': 'AI e analisi dei dati, messe al lavoro.',
+    'hero.title': 'Da bambino smontavo i computer. Ora insegno loro a vedere.',
     'hero.lede': 'Sono Leonardo, studio AI e analisi dei dati a Verona. Sviluppo software basati sull’AI in Python, con attenzione a machine learning e reti neurali convoluzionali (CNN).',
     'hero.projects': 'Guarda i progetti',
     'hero.contact': 'Contattami',
