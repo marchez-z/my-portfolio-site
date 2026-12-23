@@ -3,7 +3,7 @@
 // English lives in the HTML; only Italian is defined here.
 // ============================================
 const IT = {
-    'meta.description': 'Leonardo Marchesini studia sviluppo AI e analisi dei dati all’ITS Digital Academy di Verona. Progetti, percorso e contatti.',
+    'meta.description': 'Leonardo Marchesini sviluppa software basati sull’AI e studia sviluppo AI e analisi dei dati all’ITS Digital Academy di Verona.',
     'skip': 'Vai al contenuto',
     'theme': 'Cambia tema chiaro/scuro',
 
@@ -13,12 +13,12 @@ const IT = {
     'nav.skills': 'Competenze',
     'nav.contact': 'Contatti',
 
-    'hero.title': 'Trasformo dati e AI in cose che puoi usare.',
-    'hero.lede': 'Sono Leonardo, studio AI e analisi dei dati a Verona. Prima gestivo i miei negozi online; ora sviluppo con Python e JavaScript.',
+    'hero.title': 'AI e analisi dei dati, messe al lavoro.',
+    'hero.lede': 'Sono Leonardo, studio AI e analisi dei dati a Verona. Sviluppo software basati sull’AI in Python, con attenzione a machine learning e reti neurali convoluzionali (CNN).',
     'hero.projects': 'Guarda i progetti',
-    'hero.contact': 'Scrivimi',
+    'hero.contact': 'Contattami',
 
-    'projects.title': 'Cose che ho costruito',
+    'projects.title': 'Progetti',
     'projects.code': 'Guarda il codice',
 
     'chrono.kind': 'Progetto di squadra per un hackathon',
@@ -30,14 +30,16 @@ const IT = {
     'roulette.figure': '2,70%',
     'roulette.result': 'vantaggio del banco sulla ruota europea, qualunque sistema tu usi',
     'roulette.sim': 'Simulazione',
+    'roulette.stats': 'Statistica',
+    'roulette.viz': 'Visualizzazione dati',
     'roulette.play': 'Gioca',
 
-    'about.title': 'Mi piace capire come funzionano le cose',
+    'about.title': 'Chi sono',
     'about.p1': 'Da bambino smontavo computer molto prima di capirli. Da lì sono arrivati un diploma in sistemi informativi aziendali e, oggi, l’AI e l’analisi dei dati.',
     'about.p2': 'Nel mezzo ho gestito i miei negozi online. Scegliere i prodotti, trattare con i fornitori e pagare di tasca mia le pubblicità mi ha insegnato a guardare i numeri prima di fidarmi dell’istinto. È così che mi sono avvicinato ai dati.',
     'about.p3': 'Lontano dalla tastiera: più di 15 anni di basket, volontariato, hardware e gaming.',
 
-    'path.title': 'Come sono arrivato qui',
+    'path.title': 'Formazione e lavoro',
     'path.education': 'Formazione',
     'path.experience': 'Lavoro',
 
@@ -58,13 +60,13 @@ const IT = {
     'exp.staff.org': 'Università degli Studi di Verona, Scienze Motorie',
     'exp.staff': 'Ho pianificato e guidato attività educative e ricreative per bambini.',
 
-    'skills.title': 'Cosa uso, e dove l’ho usato',
+    'skills.title': 'Competenze',
     'skills.python': 'Chrono-Lens, il simulatore di roulette, i corsi ITS',
+    'skills.mlVal': 'Reti neurali, CNN per il riconoscimento di immagini e valutazione dei modelli, in corso di studio all’ITS',
     'skills.ai': 'Modelli AI',
     'skills.aiVal': 'Riconoscimento di immagini con output strutturato, generazione guidata dalla profondità',
     'skills.data': 'Dati',
-    'skills.dataVal': 'SQL, statistica, machine learning e visualizzazione, in corso di studio all’ITS',
-    'skills.web': 'HTML, CSS e JavaScript: il tavolo da roulette e questo sito, senza framework',
+    'skills.dataVal': 'SQL, statistica e visualizzazione, in corso di studio all’ITS',
     'skills.business': 'Business',
     'skills.businessVal': 'Negozi online, pubblicità, analytics e assistenza clienti',
     'skills.tools': 'Strumenti',
@@ -72,8 +74,8 @@ const IT = {
     'skills.lang': 'Lingue',
     'skills.langVal': 'Italiano (madrelingua), inglese (avanzato)',
 
-    'contact.title': 'Vuoi parlarne? Passami la palla.',
-    'contact.lede': 'Mi interessano AI, analisi dei dati e sviluppo software, in italiano o in inglese. L’email è il modo più rapido per raggiungermi.',
+    'contact.title': 'Parliamone.',
+    'contact.lede': 'Mi interessano AI, machine learning e software basati sull’AI, in italiano o in inglese. L’email è il modo più rapido per raggiungermi.',
     'contact.copy': 'Copia indirizzo',
     'contact.copied': 'Copiato'
 };

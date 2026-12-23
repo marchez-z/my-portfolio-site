@@ -1,31 +1,29 @@
 /* ============================================
    TOKENS
-   Charcoal and white, with basketball orange as the only accent.
+   Forest green with lime. The hero is dark in both themes.
    ============================================ */
 :root {
     color-scheme: light dark;
 
     /* Fixed in both themes */
-    --court: #1c1d21;
-    --court-deep: #131417;
-    --steel: #7b7e89;
-    --orange: #ff7f45;
-    --black: #16171a;
-    --white: #ffffff;
+    --forest: #0b2a21;
+    --moss: #4fa383;
+    --lime: #c9f26b;
 
     /* Follow the theme */
-    --bg: light-dark(#ffffff, #101113);
-    --bg-soft: light-dark(#f3f2f0, #1c1d21);
-    --bg-contact: light-dark(#f3f2f0, #101113); /* must differ from --court, its neighbor */
-    --ink: light-dark(#16171a, #f1f1ef);
-    --ink-muted: light-dark(#5a5c64, #abadb5);
-    --line: light-dark(#dddcd9, #33353c);
-    --accent: light-dark(#c2410c, #ff7f45);
-    --on-accent: light-dark(#ffffff, #16171a);
+    --bg: light-dark(#f7f8f1, #081d17);
+    --bg-soft: light-dark(#e9eedf, #0f2c23);
+    --bg-contact: light-dark(#0b2a21, #114034);
+    --ink: light-dark(#10231c, #f8f6f3);
+    --ink-muted: light-dark(#4c6057, #a5bdb1);
+    --line: light-dark(#cfd8c6, #24473b);
+    --accent: light-dark(#1b5c44, #c9f26b);
+    --on-accent: light-dark(#ffffff, #0b2a21);
 
-    --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    --font: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+    --radius: 6px;
     --gutter: clamp(1.125rem, 5vw, 5rem);
-    --section-space: clamp(4rem, 9vw, 7.5rem);
+    --section-space: clamp(4rem, 8vw, 7rem);
     --header-h: 68px;
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -33,13 +31,13 @@
 /* Browsers from before 2024 get the light theme */
 @supports not (color: light-dark(#fff, #000)) {
     :root {
-        --bg: #ffffff;
-        --bg-soft: #f3f2f0;
-        --bg-contact: #f3f2f0;
-        --ink: #16171a;
-        --ink-muted: #5a5c64;
-        --line: #dddcd9;
-        --accent: #c2410c;
+        --bg: #f7f8f1;
+        --bg-soft: #e9eedf;
+        --bg-contact: #0b2a21;
+        --ink: #10231c;
+        --ink-muted: #4c6057;
+        --line: #cfd8c6;
+        --accent: #1b5c44;
         --on-accent: #ffffff;
     }
 }
@@ -69,8 +67,8 @@ body {
 }
 
 ::selection {
-    background: var(--orange);
-    color: var(--black);
+    background: var(--accent);
+    color: var(--on-accent);
 }
 
 a {
@@ -95,12 +93,12 @@ svg {
 }
 
 :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 4px;
 }
 
-/* Jersey lettering: wide and heavy */
+/* Headings */
 .wordmark,
 .hero-title,
 .section-title,
@@ -110,9 +108,8 @@ svg {
 .result strong,
 .legal h1,
 .legal h2 {
-    font-weight: 800;
-    font-stretch: 118%;
-    line-height: 1.05;
+    font-weight: 600;
+    line-height: 1.1;
     letter-spacing: -0.02em;
     text-wrap: balance;
 }
@@ -129,9 +126,9 @@ svg {
     top: -100px;
     z-index: 200;
     padding: 0.6rem 1rem;
-    background: var(--orange);
-    color: var(--black);
-    border-radius: 6px;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: var(--radius);
 }
 
 .skip-link:focus {
@@ -158,14 +155,19 @@ svg {
     flex: 1;
 }
 
-/* At the top of the home page the header sits on the dark hero */
+/* Dark areas in both themes; the header joins the hero at the top */
+.header:not(.scrolled),
+.hero,
+.contact {
+    --bg: var(--forest);
+    --ink: #fbf9f6;
+    --ink-muted: #b4cbbf;
+    --line: rgb(255 255 255 / 0.3);
+    --accent: var(--lime);
+    --on-accent: var(--forest);
+}
+
 .header:not(.scrolled) {
-    --bg: var(--court);
-    --bg-soft: rgb(255 255 255 / 0.16);
-    --ink: var(--white);
-    --ink-muted: var(--white);
-    --line: rgb(255 255 255 / 0.35);
-    --accent: var(--orange);
     border-color: transparent;
 }
 
@@ -181,13 +183,8 @@ svg {
 }
 
 .wordmark {
-    font-size: 1.1rem;
+    font-size: 1.125rem;
     white-space: nowrap;
-}
-
-.wordmark em {
-    font-style: normal;
-    color: var(--accent);
 }
 
 .nav-list {
@@ -201,7 +198,6 @@ svg {
     font-size: 0.95rem;
     font-weight: 500;
     color: var(--ink-muted);
-    border-radius: 999px;
     transition: color 0.2s ease;
 }
 
@@ -210,15 +206,11 @@ svg {
     color: var(--ink);
 }
 
-.nav-link.active {
-    background: var(--bg-soft);
-}
-
 .lang-switch {
     display: flex;
     padding: 3px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: var(--radius);
 }
 
 .lang-btn {
@@ -227,7 +219,7 @@ svg {
     font-size: 0.8125rem;
     font-weight: 600;
     color: var(--ink-muted);
-    border-radius: 999px;
+    border-radius: 3px;
 }
 
 .lang-btn[aria-pressed="true"] {
@@ -241,7 +233,7 @@ svg {
     width: 40px;
     height: 40px;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: var(--radius);
     transition: border-color 0.2s ease;
 }
 
@@ -305,13 +297,9 @@ svg {
     min-height: 48px;
     padding: 0.6rem 1.5rem;
     font-weight: 600;
-    border: 2px solid transparent;
-    border-radius: 999px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
     transition: transform 0.2s var(--ease), background-color 0.2s ease, color 0.2s ease;
-}
-
-.btn:hover {
-    transform: translateY(-2px);
 }
 
 .btn-primary {
@@ -319,7 +307,15 @@ svg {
     color: var(--on-accent);
 }
 
+.btn-primary:hover {
+    background: color-mix(in srgb, var(--accent) 84%, var(--on-accent));
+}
+
 .btn-ghost {
+    border-color: var(--line);
+}
+
+.btn-ghost:hover {
     border-color: currentColor;
 }
 
@@ -330,7 +326,7 @@ svg {
     min-height: 44px;
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: 1px;
     text-underline-offset: 5px;
 }
 
@@ -350,23 +346,20 @@ svg {
     font-size: 0.9rem;
     font-weight: 500;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: var(--radius);
 }
 
 /* ============================================
    HERO
    ============================================ */
 .hero {
-    --accent: var(--orange);
-    --on-accent: var(--black);
     position: relative;
     display: flex;
     align-items: center;
-    /* Never taller than the ball can fill */
-    min-height: min(100svh, 62vw);
-    padding: calc(var(--header-h) + 1.5rem) 0 3rem;
-    color: var(--white);
-    background: var(--court);
+    min-height: min(100svh, 860px);
+    padding: calc(var(--header-h) + 2rem) 0 4rem;
+    color: var(--ink);
+    background: var(--bg);
     overflow: clip;
 }
 
@@ -374,30 +367,30 @@ svg {
     flex: 1;
 }
 
+/* Drawn by surface.js */
+.hero-surface {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
 .hero-text {
     position: relative;
-    z-index: 1;
-    max-width: min(47vw, 660px); /* clear of the ball, also on wide screens */
+    max-width: min(46vw, 620px);
 }
 
 .hero-title {
-    font-size: clamp(2.6rem, 6.4vw, 6.5rem);
-    line-height: 1;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
 }
 
 .hero-lede {
-    margin: 1.75rem 0 2rem;
-    max-width: 30em;
-    font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
-}
-
-/* Starts under the header, bleeds off the right and bottom edges */
-.hero-ball {
-    position: absolute;
-    top: calc(var(--header-h) + 0.5rem);
-    right: -13vw;
-    width: 58vw;
-    aspect-ratio: 1;
+    margin: 1.5rem 0 2rem;
+    max-width: 32em;
+    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    color: var(--ink-muted);
 }
 
 /* ============================================
@@ -411,21 +404,25 @@ svg {
     background: var(--bg-soft);
 }
 
-.section-court {
-    --accent: var(--orange);
-    --line: rgb(255 255 255 / 0.3);
-    color: var(--white);
-    background: var(--court);
+.section-ruled .container::before {
+    content: '';
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+    margin-bottom: calc(var(--section-space) - 2rem);
+}
+
+.section-ruled {
+    padding-top: 0;
 }
 
 .section-title {
-    font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
 }
 
-/* Heavy rule above a heading */
+/* Rule above a heading */
 .draw-line {
     padding-top: 1.1rem;
-    background: linear-gradient(var(--accent), var(--accent)) no-repeat left top / 100% 5px;
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat left top / 100% 2px;
 }
 
 .split {
@@ -447,7 +444,7 @@ svg {
 }
 
 .project-title {
-    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
 }
 
 .project > .project-kind {
@@ -463,7 +460,7 @@ svg {
 }
 
 .result strong {
-    font-size: 2.25rem;
+    font-size: 2rem;
     color: var(--accent);
 }
 
@@ -486,7 +483,7 @@ svg {
 }
 
 .path-heading {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
 }
 
 .entry {
@@ -498,20 +495,19 @@ svg {
 }
 
 .entry h4 {
-    font-size: 1.2rem;
-    font-weight: 700;
+    font-size: 1.125rem;
+    font-weight: 600;
     line-height: 1.3;
 }
 
 .entry-date {
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    color: var(--accent);
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
 }
 
 .entry-org {
     margin-bottom: 0.6rem;
-    color: var(--ink-muted);
+    color: var(--accent);
 }
 
 /* SKILLS */
@@ -528,18 +524,17 @@ svg {
 }
 
 .skills dt {
-    font-weight: 700;
-    color: var(--accent);
+    font-weight: 600;
 }
 
 /* CONTACT */
 .contact {
+    color: var(--ink);
     background: var(--bg-contact);
 }
 
 .contact-title {
-    max-width: 17ch;
-    font-size: clamp(2.1rem, 6vw, 5rem);
+    font-size: clamp(2.1rem, 4.5vw, 3.75rem);
 }
 
 .contact-lede {
@@ -548,11 +543,11 @@ svg {
 }
 
 .contact-email {
-    font-size: clamp(1.1rem, 3.4vw, 2.4rem);
-    font-weight: 700;
+    font-size: clamp(1.1rem, 2.4vw, 1.75rem);
+    font-weight: 600;
     overflow-wrap: anywhere;
     text-decoration: underline;
-    text-decoration-thickness: 3px;
+    text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
 }
 
@@ -563,7 +558,6 @@ svg {
 /* FOOTER */
 .footer {
     padding: 2rem 0;
-    border-top: 1px solid var(--line);
     font-size: 0.9375rem;
     color: var(--ink-muted);
 }
@@ -667,8 +661,7 @@ svg {
     }
 
     .js .rise-words .word {
-        transform: translateY(0.45em) rotate(3deg);
-        transform-origin: left bottom;
+        transform: translateY(0.4em);
         transition-delay: calc(var(--i) * 60ms);
     }
 
@@ -685,12 +678,12 @@ svg {
 
     /* Rules draw from left to right */
     .js .draw-line {
-        background-size: 0 5px;
+        background-size: 0 2px;
         transition: background-size 1.2s var(--ease);
     }
 
     .js .draw-line.is-visible {
-        background-size: 100% 5px;
+        background-size: 100% 2px;
     }
 
     .js .link svg {
@@ -726,7 +719,7 @@ svg {
             content: '';
             position: absolute;
             inset: auto 0 -1px;
-            height: 3px;
+            height: 2px;
             background: var(--accent);
             transform-origin: left;
             animation: progress linear both;
@@ -735,30 +728,24 @@ svg {
     }
 }
 
-/* Active nav pill grows in behind its label (desktop nav only) */
+/* A line grows under the active nav link (desktop nav only) */
 @media (min-width: 961px) {
-    .js .nav-link {
+    .nav-link {
         position: relative;
     }
 
-    .js .nav-link.active {
-        background: none;
-    }
-
-    .js .nav-link::before {
+    .nav-link::before {
         content: '';
         position: absolute;
-        inset: 0;
-        z-index: -1;
-        border-radius: inherit;
-        background: var(--bg-soft);
-        opacity: 0;
-        transform: scaleX(0.6);
-        transition: opacity 0.3s ease, transform 0.4s var(--ease);
+        inset: auto 0.85rem 0.2rem;
+        height: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s var(--ease);
     }
 
-    .js .nav-link.active::before {
-        opacity: 1;
+    .nav-link.active::before {
         transform: none;
     }
 }
@@ -807,11 +794,9 @@ svg {
         padding: 0.8rem 0;
         font-size: 1.1rem;
         color: var(--ink);
-        border-radius: 0;
     }
 
     .nav-link.active {
-        background: none;
         color: var(--accent);
     }
 }
@@ -823,28 +808,19 @@ svg {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    /* The surface rolls below the text (PHONE_BAND in surface.js) */
     .hero {
-        display: flow-root; /* keeps the ball's negative margin inside */
         min-height: 0;
-        padding-bottom: 0;
+        padding-bottom: 340px;
     }
 
     .hero-text {
         max-width: none;
     }
-
-    /* Below the text, cropped by the bottom edge */
-    .hero-ball {
-        --ball-size: min(125vw, 720px);
-        position: static;
-        display: block;
-        width: var(--ball-size);
-        margin: 2.5rem calc(50% - var(--ball-size) / 2) calc(var(--ball-size) * -0.42);
-    }
 }
 
 @media (max-width: 480px) {
-    .wordmark em {
+    .wordmark span {
         display: none;
     }
 
@@ -864,22 +840,18 @@ svg {
     }
 
     .hero,
-    .section-court {
-        --accent: #c2410c;
-        --line: #dddcd9;
+    .contact {
+        --ink: #10231c;
+        --ink-muted: #4c6057;
+        --line: #cfd8c6;
         min-height: 0;
-        color: var(--ink);
         background: none;
     }
 
     .header,
-    .hero-ball,
+    .hero-surface,
     .actions .btn {
         display: none;
-    }
-
-    .hero-text {
-        max-width: none;
     }
 
     .section {
