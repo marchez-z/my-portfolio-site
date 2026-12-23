@@ -344,68 +344,45 @@ svg {
 .hero {
     --accent: var(--orange);
     --on-accent: var(--black);
-    padding-top: var(--header-h);
+    position: relative;
+    display: flex;
+    align-items: center;
+    /* Never taller than the ball can fill */
+    min-height: min(100svh, 62vw);
+    padding: calc(var(--header-h) + 1.5rem) 0 3rem;
     color: var(--white);
     background: var(--court);
     overflow: clip;
 }
 
-.hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 2rem 3rem;
-    min-height: calc(100svh - var(--header-h));
+.hero .container {
+    flex: 1;
 }
 
 .hero-text {
     position: relative;
     z-index: 1;
-    align-self: center;
-    padding: 2rem 0 5rem;
+    max-width: min(47vw, 660px); /* clear of the ball, also on wide screens */
 }
 
 .hero-title {
-    font-size: clamp(2.1rem, 4.7vw, 4.5rem);
+    font-size: clamp(2.6rem, 6.4vw, 6.5rem);
+    line-height: 1;
 }
 
 .hero-lede {
-    margin: 1.5rem 0 2rem;
-    max-width: 34em;
-    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    margin: 1.75rem 0 2rem;
+    max-width: 30em;
+    font-size: clamp(1.0625rem, 1.5vw, 1.4rem);
 }
 
-.shot {
-    align-self: end;
-    width: 100%;
-    max-height: calc(100svh - var(--header-h) - 1rem);
-    overflow: visible;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.shot-floor { fill: var(--court-deep); }
-.shot-key { fill: var(--court); stroke: var(--white); stroke-width: 5; }
-.shot-stand { stroke: var(--steel); stroke-width: 12; }
-.shot-pad { fill: var(--orange); stroke: none; }
-.shot-board { fill: var(--white); }
-.shot-net { stroke: var(--white); stroke-width: 2.5; }
-.shot-rim { stroke: var(--orange); stroke-width: 8; }
-.shot-done { stroke: var(--white); stroke-width: 5; }
-.shot-todo { stroke: var(--white); stroke-width: 4; stroke-dasharray: 1 14; }
-.shot-dot { fill: var(--white); }
-.ball { fill: var(--orange); }
-.ball-seams { stroke: var(--black); stroke-width: 3; }
-
-.shot-labels {
-    fill: var(--white);
-    font-size: 21px;
-}
-
-.year {
-    font-weight: 800;
-    font-stretch: 118%;
-    fill: var(--orange);
+/* Starts under the header, bleeds off the right and bottom edges */
+.hero-ball {
+    position: absolute;
+    top: calc(var(--header-h) + 0.5rem);
+    right: -13vw;
+    width: 58vw;
+    aspect-ratio: 1;
 }
 
 /* ============================================
@@ -821,12 +798,6 @@ svg {
         background-size: 100% 5px;
     }
 
-    /* The shot: constant speed sideways plus gravity upwards gives the
-       same parabola as the drawn arc, which is uncovered at ball speed. */
-    .ball-x { animation: ball-x 1.4s 0.3s linear backwards; }
-    .ball-y { animation: ball-y 1.4s 0.3s cubic-bezier(0.333, 0.667, 0.667, 1) backwards; }
-    .shot-done { animation: arc 1.4s 0.3s linear backwards; }
-
     .link svg {
         transition: transform 0.25s var(--ease);
     }
@@ -902,19 +873,6 @@ svg {
     }
 }
 
-@keyframes ball-x {
-    from { transform: translateX(-267px); }
-}
-
-@keyframes ball-y {
-    from { transform: translateY(377px); }
-}
-
-@keyframes arc {
-    from { clip-path: inset(-5px 100% -5px -5px); }
-    to { clip-path: inset(-5px); }
-}
-
 @keyframes theme-spread {
     from { clip-path: circle(0 at var(--toggle-x) var(--toggle-y)); }
     to { clip-path: circle(150vmax at var(--toggle-x) var(--toggle-y)); }
@@ -980,7 +938,6 @@ svg {
 }
 
 @media (max-width: 800px) {
-    .hero-grid,
     .split,
     .project,
     .project:nth-of-type(even),
@@ -988,21 +945,23 @@ svg {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .hero-grid {
+    .hero {
+        display: block;
         min-height: 0;
+        padding-bottom: 0;
     }
 
     .hero-text {
-        padding: 2rem 0 0;
+        max-width: none;
     }
 
-    .shot {
-        max-width: 480px;
-        margin-inline: auto;
-    }
-
-    .shot-labels {
-        font-size: 25px;
+    /* Below the text, cropped by the bottom edge */
+    .hero-ball {
+        --ball-size: min(125vw, 720px);
+        position: static;
+        display: block;
+        width: var(--ball-size);
+        margin: 2.5rem calc(50% - var(--ball-size) / 2) calc(var(--ball-size) * -0.42);
     }
 
     .project:nth-of-type(even) .project-art {

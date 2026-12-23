@@ -63,48 +63,17 @@
     <main id="main">
         <!-- HERO -->
         <section class="hero" id="top">
-            <div class="container hero-grid">
+            <div class="container">
                 <div class="hero-text">
-                    <h1 class="hero-title rise-words" data-i18n="hero.title">From running online shops to building with AI.</h1>
-                    <p class="hero-lede reveal" data-i18n="hero.lede">I'm Leonardo. I study AI development and data analysis at ITS Digital Academy in Verona, and I build things with Python and JavaScript.</p>
+                    <h1 class="hero-title rise-words" data-i18n="hero.title">I turn data and AI into things you can use.</h1>
+                    <p class="hero-lede reveal" data-i18n="hero.lede">I'm Leonardo, an AI and data analysis student in Verona. I used to run my own online shops; now I build with Python and JavaScript.</p>
                     <div class="actions reveal">
                         <a href="#projects" class="btn btn-primary" data-i18n="hero.projects">See my projects</a>
                         <a href="#contact" class="btn btn-ghost" data-i18n="hero.contact">Write to me</a>
                     </div>
                 </div>
-
-                <!-- Career so far, drawn as a shot on its way to the hoop -->
-                <svg class="shot" viewBox="0 -50 640 650" role="img" data-i18n-aria="shot.alt" aria-label="A basketball shot whose arc passes 2019, business IT at school, then 2023, my own online shops. The ball is now at 2025, AI and data at ITS, heading for the hoop: what's next.">
-                    <rect class="shot-floor" x="-3000" y="500" width="6000" height="600"/>
-                    <path class="shot-key" d="M300 510H570L660 610H190Z"/>
-                    <g class="shot-stand">
-                        <path d="M598 505V190H562"/>
-                        <rect class="shot-pad" x="584" y="390" width="28" height="130" rx="6"/>
-                    </g>
-                    <rect class="shot-board" x="552" y="96" width="14" height="128" rx="3"/>
-                    <path class="shot-net" d="M488 212l14 58M508 212l5 58M528 212l-5 58M548 212l-14 58M491 230h54M497 250h42M502 270h32"/>
-                    <path class="shot-rim" d="M486 210H552"/>
-                    <path class="shot-todo" d="M337 62.6Q426.8 55 518 200"/>
-                    <path class="shot-done" d="M70 440Q202 74 337 62.6"/>
-                    <circle class="shot-dot" cx="123" cy="308" r="9"/>
-                    <circle class="shot-dot" cx="219" cy="142" r="9"/>
-                    <g transform="translate(337 63)">
-                        <g class="ball-x"><g class="ball-y">
-                            <circle class="ball" r="30"/>
-                            <path class="ball-seams" d="M-30 0H30M0-30V30M-21-21Q-4 0-21 21M21-21Q4 0 21 21"/>
-                        </g></g>
-                    </g>
-                    <g class="shot-labels">
-                        <text x="148" y="304"><tspan class="year">2019</tspan></text>
-                        <text x="148" y="330" data-i18n="shot.diploma">Business IT at school</text>
-                        <text x="244" y="164"><tspan class="year">2023</tspan></text>
-                        <text x="244" y="190" data-i18n="shot.shops">My own online shops</text>
-                        <text x="337" y="-8" text-anchor="middle"><tspan class="year">2025</tspan></text>
-                        <text x="337" y="18" text-anchor="middle" data-i18n="shot.its">AI &amp; data at ITS</text>
-                        <text x="570" y="376" text-anchor="end" class="year" data-i18n="shot.next">What's next</text>
-                    </g>
-                </svg>
             </div>
+            <canvas class="hero-ball" id="ball" aria-hidden="true"></canvas>
         </section>
 
         <!-- PROJECTS -->
@@ -279,5 +248,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="ball.js"></script>
 </body>
 </html>
